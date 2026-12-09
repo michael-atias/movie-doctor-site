@@ -1,0 +1,28 @@
+# Movie Doctor Pro
+
+> Movie Doctor Pro is a Windows 10/11 desktop app that finds where subtitles or audio are out of sync in a movie or video, fixes it automatically and saves a corrected copy. It runs fully offline (files never leave the PC). $39 one-time, lifetime licence, no subscription. Made in Israel, with first-class Hebrew support. Not available for phones or Mac.
+
+What it fixes:
+- Subtitles that appear early or late, including drift that starts partway through (e.g. a different cut or frame rate).
+- Audio that does not match the lips (measures the offset and moves the sound back).
+- Missing subtitles: creates subtitles from the dialogue (speech recognition plus machine translation into Hebrew or English), timed to the user's own copy, or adds only the missing lines.
+- Hebrew subtitle problems: reversed punctuation on PCs, phones and TVs, and garbled "gibberish" encoding.
+- Works with MP4 and MKV video and SRT subtitles, including subtitles embedded in MKV files.
+
+Requirements: Windows 10 or 11, about 10 GB one-time download. An NVIDIA graphics card is fastest; it also works without one, slower.
+
+## Main pages
+- [Movie Doctor (Hebrew)](https://moviedoctor.michael-atias.co.il/): product page, price and FAQ
+- [Movie Doctor (English)](https://moviedoctor.michael-atias.co.il/en.html): product page, price and FAQ
+
+## Guides
+- [Subtitle and audio sync guides](https://moviedoctor.michael-atias.co.il/help-en.html)
+- [Subtitles early or late by a fixed delay](https://moviedoctor.michael-atias.co.il/help-subtitle-delay-en.html)
+- [Subtitles that drift out of sync over time](https://moviedoctor.michael-atias.co.il/help-subtitles-drift-en.html)
+- [Audio out of sync with the picture](https://moviedoctor.michael-atias.co.il/help-audio-sync-en.html)
+- [Reversed Hebrew punctuation in subtitles](https://moviedoctor.michael-atias.co.il/help-hebrew-punctuation-en.html)
+- [How to sync an SRT file to a video](https://moviedoctor.michael-atias.co.il/help-sync-srt-en.html)
+
+## Policies
+- [Terms](https://moviedoctor.michael-atias.co.il/terms.html)
+- [Privacy](https://moviedoctor.michael-atias.co.il/privacy.html)

@@ -183,29 +183,54 @@ var st = restState(new Date());
 if (st.resting) {
   var root = document.documentElement;
   root.classList.add('is-resting');
+  // Download and thank-you pages close fully; every other page stays readable (people and search engines),
+  // and only the buying controls are replaced by a short note.
+  var full = /(download|thanks)\.html$/.test(location.pathname);
   var css = document.createElement('style');
-  css.textContent = 'html.is-resting body > *:not(#rest){display:none!important}' +
+  css.textContent = (full ? 'html.is-resting body > *:not(#rest){display:none!important}' +
     '#rest{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:#eeeeeb;color:#1c1d1f;font:17px/1.6 "Instrument Sans","IBM Plex Sans Hebrew",system-ui,"Segoe UI",Arial,sans-serif}' +
     '#rest main{max-width:540px;background:#f8f8f6;border-radius:18px;padding:36px 28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.08)}' +
     '#rest h1{margin:0 0 8px;font-size:2rem;font-weight:600}#rest .en{margin-top:22px;padding-top:16px;border-top:1px solid #ddd;color:#5c5e62;font-size:.95rem}' +
-    '#rest nav{margin-top:18px;font-size:.9rem;color:#5c5e62}#rest a{color:inherit}';
+    '#rest nav{margin-top:18px;font-size:.9rem;color:#5c5e62}#rest a{color:inherit}'
+    : 'html.is-resting [data-pay] > *:not(.pay__rest){display:none!important}' +
+    '.pay__rest{margin:0;padding:14px 16px;border-radius:12px;background:rgba(0,0,0,.05);line-height:1.5}' +
+    '#rest-bar{position:fixed;top:var(--nav,64px);inset-inline:0;z-index:49;padding:8px 16px;text-align:center;font-size:.9rem;background:#1c1d1f;color:#f8f8f6}');
   document.head.appendChild(css);
   var fmt = function (lang) {
     return new Intl.DateTimeFormat(lang, { timeZone: 'Asia/Jerusalem', weekday: 'long', hour: '2-digit', minute: '2-digit', hour12: false }).format(st.endsAt);
   };
   var shabbat = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', weekday: 'short' }).format(st.endsAt) === 'Sat';
+  var en = (root.lang || '').slice(0, 2) === 'en';
+  var note = en
+    ? 'Closed for ' + (shabbat ? 'Shabbat' : 'the holiday') + '. Purchases and downloads reopen on <b>' + fmt('en-GB') + '</b> (Israel time).'
+    : (shabbat ? 'שבת שלום. ' : 'חג שמח. ') + 'הקנייה וההורדות סגורות ' + (shabbat ? 'בשבת' : 'בחג') + ' ונפתחות ב<b>' + fmt('he-IL') + '</b>.';
   var show = function () {
-    if (document.getElementById('rest')) return;
-    var box = document.createElement('div');
-    box.id = 'rest';
-    box.innerHTML = '<main dir="rtl" lang="he"><h1>' + (shabbat ? 'שבת שלום' : 'חג שמח') + ' 🕯️</h1>' +
-      '<p>' + (shabbat ? 'Movie Doctor סגור בשבת.' : 'Movie Doctor סגור בחג.') + ' נחזור <b>' + fmt('he-IL') + '</b>.</p>' +
-      '<p class="en" lang="en" dir="ltr">Movie Doctor is closed for ' + (shabbat ? 'Shabbat' : 'the holiday') + '. We reopen on <b>' + fmt('en-GB') + '</b> (Israel time).</p>' +
-      '<nav><a href="privacy.html">פרטיות</a> · <a href="terms.html">תנאים</a> · <a href="accessibility.html">נגישות</a></nav></main>';
-    document.body.insertBefore(box, document.body.firstChild);
-    document.title = (shabbat ? 'שבת שלום' : 'חג שמח') + ' · Movie Doctor';
+    if (document.getElementById('rest') || document.getElementById('rest-bar')) return;
+    if (full) {
+      var box = document.createElement('div');
+      box.id = 'rest';
+      box.innerHTML = '<main dir="rtl" lang="he"><h1>' + (shabbat ? 'שבת שלום' : 'חג שמח') + ' 🕯️</h1>' +
+        '<p>' + (shabbat ? 'Movie Doctor סגור בשבת.' : 'Movie Doctor סגור בחג.') + ' נחזור <b>' + fmt('he-IL') + '</b>.</p>' +
+        '<p class="en" lang="en" dir="ltr">Movie Doctor is closed for ' + (shabbat ? 'Shabbat' : 'the holiday') + '. We reopen on <b>' + fmt('en-GB') + '</b> (Israel time).</p>' +
+        '<nav><a href="privacy.html">פרטיות</a> · <a href="terms.html">תנאים</a> · <a href="accessibility.html">נגישות</a></nav></main>';
+      document.body.insertBefore(box, document.body.firstChild);
+      document.title = (shabbat ? 'שבת שלום' : 'חג שמח') + ' · Movie Doctor';
+      return;
+    }
+    var bar = document.createElement('div');
+    bar.id = 'rest-bar';
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = note;
+    document.body.insertBefore(bar, document.body.firstChild);
+    var pays = document.querySelectorAll('[data-pay]');
+    for (var i = 0; i < pays.length; i++) {
+      var p = document.createElement('p');
+      p.className = 'pay__rest';
+      p.innerHTML = note;
+      pays[i].insertBefore(p, pays[i].firstChild);
+    }
   };
-  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+  if (document.body && document.readyState !== 'loading') show(); else document.addEventListener('DOMContentLoaded', show);
   // open again on time if the tab stays open
   setTimeout(function () { location.reload(); }, Math.max(60000, st.endsAt.getTime() - Date.now() + 5000));
 }
