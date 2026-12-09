@@ -26,5 +26,6 @@
 
 /* the creator credit at the foot of the inner pages */
 .credit { padding: var(--s-6) 0 var(--s-8); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--t-small); }
-.credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px;
+  display: inline-block; padding: 13px 4px; margin: -13px -4px; }   /* a 44px tap target, same line height */
 .credit a:hover { color: var(--ink); }
