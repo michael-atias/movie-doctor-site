@@ -23,3 +23,8 @@
 .legal .dlkey textarea { font: 13px/1.5 var(--font-mono, monospace); padding: var(--s-3); border-radius: var(--r-sm); border: 1px solid color-mix(in oklab, var(--ink) 25%, transparent); background: #fff; color: var(--ink); resize: vertical; }
 .legal .dlkey .btn { justify-self: start; }
 .legal .dlkey__err { color: #b3261e; margin: 0; }
+
+/* the creator credit at the foot of the inner pages */
+.credit { padding: var(--s-6) 0 var(--s-8); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--t-small); }
+.credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.credit a:hover { color: var(--ink); }
