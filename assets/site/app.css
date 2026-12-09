@@ -217,6 +217,23 @@
 .hero__media .hp { --ay: 104px; }
 @media (max-width: 1279px) { .hero__media .hp { --ay: 72px; } }
 @media (max-width: 639px) { .hero__media .hp { --ay: 16px; } }
+/* the hero demo is never cut by its frame: centred, no wider or taller than the frame allows;
+   on a phone the player alone (its two tags tell early, then on time), centred */
+@media (min-width: 640px) {
+  .hero__media { container-type: size; }
+  .hero__media .stage { display: grid; place-items: center; }
+  .hero__media .stage > .at-corner.hp { position: static; width: min(560px, calc(100% - 96px), calc((100cqh - 250px) * 1.7778)); }
+}
+@media (max-width: 639px) {
+  .hero__media .stage { display: grid; place-items: center; }
+  .hero__media .stage > .at-corner.hp { position: static; width: calc(100% - 32px); max-width: none; }
+  .hero__media .hp__app { display: none; }
+}
+@media (max-width: 639px) {
+  .hero__media .stage { display: grid; place-items: center; }
+  .hero__media .stage > .hp { position: static; width: calc(100% - 32px); max-width: none; }
+  .hero__media .hp__app { display: none; }
+}
 .pay__trust { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; color: var(--muted); }
 .pay__trust svg { width: 14px; height: 14px; flex: none; }
 /* the hero demo is the page's main persuader: it also plays on phones (light: opacity and transform only),
@@ -247,7 +264,7 @@ main > section#price { height: auto; min-height: calc(var(--h, 1) * 100vh); min-
 main > section#price > .wrap { height: auto; }
 
 /* demo video: the whole frame visible, never cropped */
-.demo-frame { display: grid; place-items: center; }
-.demo-video { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 20px; background: #eeeeeb;
+.demo-frame { display: grid; place-items: center; container-type: size; }
+.demo-video { display: block; max-width: 100%; max-height: 100cqh; width: auto; height: auto; border-radius: 20px; background: #eeeeeb;
   box-shadow: 0 24px 60px rgba(0,0,0,.12); }
 @media (max-width: 639px) { #demo { --hm: 1; } .demo-video { max-height: 72svh; } }

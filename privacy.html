@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-type="software" data-radius="soft" data-buttons="solid">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.paypal.com https://*.paypalobjects.com; connect-src 'self' https://moviedoctor-api.michael-atias.co.il https://*.paypal.com; frame-src https://*.paypal.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.paypal.com https://*.paypalobjects.com; connect-src 'self' https://moviedoctor-api.michael-atias.co.il https://*.paypal.com; frame-src https://*.paypal.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="assets/site/frame.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,9 +10,9 @@
 <meta name="description" content="איזה מידע Movie Doctor אוסף, למה, למי הוא מועבר וכמה זמן הוא נשמר.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#eeeeeb">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/instrument-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-hebrew-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/system.css">
 <style>
 :root {
@@ -47,7 +47,7 @@
 
   <h2>איזה מידע נאסף ולמה</h2>
   <h3>גלישה באתר</h3>
-  <p>האתר לא מציב עוגיות ולא משתמש בכלי ניתוח או פרסום. הגופנים נטענים משירות Google Fonts, ולכן Google מקבלת את כתובת ה-IP של הדפדפן בזמן טעינת הדף. שרת האחסון של האתר שומר יומני גישה רגילים (כתובת IP, זמן, הדף שנטען) לצורכי אבטחה בלבד.</p>
+  <p>האתר לא מציב עוגיות ולא משתמש בכלי ניתוח או פרסום. הגופנים נטענים מהאתר עצמו, בלי שירות חיצוני. שרת האחסון של האתר שומר יומני גישה רגילים (כתובת IP, זמן, הדף שנטען) לצורכי אבטחה בלבד.</p>
   <h3>רכישה</h3>
   <p>כשלוחצים על "תשלום ב-PayPal", נטען כפתור התשלום של PayPal, ש-PayPal אוסף בו את פרטי התשלום לפי <a class="link" href="https://www.paypal.com/il/legalhub/privacy-full" rel="noopener noreferrer">מדיניות הפרטיות של PayPal</a>. בתשלום בביט, ההעברה מתבצעת באפליקציית ביט. פרטי כרטיס האשראי לא מגיעים אלינו אף פעם.</p>
   <p>אנחנו מקבלים: שם, כתובת דוא"ל, מספר הזמנה וסכום (מ-PayPal, או ממה שמסרת בטופס הביט). המטרות: לשלוח לך קישור הורדה ומפתח רישיון, לתת תמיכה, לטפל בבקשות החזר ולעמוד בחובות לפי דין. אין חובה חוקית למסור את המידע, אבל בלעדיו אי אפשר להשלים את הרכישה.</p>
@@ -89,7 +89,7 @@
       <dt>Privacy e-mail</dt><dd><a href="mailto:support@michael-atias.co.il">support@michael-atias.co.il</a></dd>
     </dl></div>
     <h2>What is collected and why</h2>
-    <p><strong>Browsing:</strong> no cookies, analytics or advertising. Fonts load from Google Fonts, so Google sees your browser's IP address when the page loads. The host keeps standard access logs (IP address, time, page) for security only.</p>
+    <p><strong>Browsing:</strong> no cookies, analytics or advertising. Fonts load from this site itself, with no outside service. The host keeps standard access logs (IP address, time, page) for security only.</p>
     <p><strong>Buying:</strong> pressing "Pay with PayPal" loads PayPal's button, which collects your payment details under <a class="link" href="https://www.paypal.com/il/legalhub/privacy-full" rel="noopener noreferrer">PayPal's privacy policy</a>; a Bit payment is made in the Bit app. Card details never reach us. We receive your name, e-mail, order number and amount, to send your download link and licence key, give support, handle refunds and meet legal duties.</p>
     <p><strong>Support:</strong> your e-mail address and message, to answer you.</p>
     <p><strong>The app:</strong> checks and fixes run on your computer; video, subtitles and transcripts are never sent to us or anyone else. On first start it downloads AI models from Hugging Face (and the optional lip-sync add-on from the University of Oxford), which see your IP address like any download. Once a day the app reads one public file on our site to see if there is a new version; it sends nothing about you, and you can turn it off in Settings. Licence keys are checked offline.</p>

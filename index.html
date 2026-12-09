@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.paypal.com https://*.paypalobjects.com; connect-src 'self' https://moviedoctor-api.michael-atias.co.il https://*.paypal.com; frame-src https://*.paypal.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.paypal.com https://*.paypalobjects.com; connect-src 'self' https://moviedoctor-api.michael-atias.co.il https://*.paypal.com; frame-src https://*.paypal.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Movie Doctor: תיקון סנכרון לסרטונים שלך</title>
@@ -21,9 +21,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://moviedoctor.michael-atias.co.il/#org", "name": "Movie Doctor", "url": "https://moviedoctor.michael-atias.co.il/", "logo": "https://moviedoctor.michael-atias.co.il/favicon.svg"}, {"@type": "SoftwareApplication", "@id": "https://moviedoctor.michael-atias.co.il/#app", "name": "Movie Doctor Pro", "alternateName": "Movie Doctor", "url": "https://moviedoctor.michael-atias.co.il/", "inLanguage": "he", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Subtitle and audio sync repair", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.1.1", "image": "https://moviedoctor.michael-atias.co.il/share.jpg", "description": "תוכנה למחשב Windows שמוצאת איפה הכתוביות או הקול לא מסונכרנים בסרט או בסרטון, מתקנת אוטומטית ושומרת עותק מתוקן. עובדת בלי אינטרנט. מתקנת כתוביות שמקדימות או מאחרות (גם כשהן זזות באמצע), קול שלא תואם לשפתיים, פיסוק עברי הפוך, ויוצרת כתוביות בעברית כשאין בכלל. לא לטלפון ולא ל-Mac.", "featureList": ["סנכרון כתוביות שמקדימות או מאחרות, כולל סטייה הדרגתית", "סנכרון קול לשפתיים", "יצירת כתוביות מהדיבור בסרט", "תיקון פיסוק עברי הפוך וג'יבריש בכתוביות", "עובד בלי אינטרנט; הקבצים לא יוצאים מהמחשב"], "offers": {"@type": "Offer", "price": "39", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://moviedoctor.michael-atias.co.il/#price", "description": "רישיון לכל החיים, תשלום אחד, בלי מנוי"}, "publisher": {"@id": "https://moviedoctor.michael-atias.co.il/#org"}}, {"@type": "FAQPage", "inLanguage": "he", "mainEntity": [{"@type": "Question", "name": "זה עובד בלי אינטרנט?", "acceptedAnswer": {"@type": "Answer", "text": "כן. אחרי הורדה אחת של כ-10GB, הכול רץ במחשב שלך. שום דבר לא עולה לרשת."}}, {"@type": "Question", "name": "מה המחשב צריך?", "acceptedAnswer": {"@type": "Answer", "text": "מחשב עם Windows 10 או 11 (לא טלפון, לא Mac). עם כרטיס מסך של NVIDIA זה הכי מהיר; בלעדיו זה עובד גם, רק לאט יותר."}}, {"@type": "Question", "name": "אין לי כתוביות לסרט?", "acceptedAnswer": {"@type": "Answer", "text": "הוא יוצר כתוביות בעברית מהדיבור בסרט, מתוזמנות בדיוק לסרט שלך (תרגום מכונה)."}}, {"@type": "Question", "name": "אפשר להתקין על יותר ממחשב אחד?", "acceptedAnswer": {"@type": "Answer", "text": "כן, על המחשבים שלך. הרישיון אישי, בשבילך."}}]}]}</script>
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/instrument-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-hebrew-400-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -162,7 +162,7 @@
         <h2 id="demo-h">רואים את זה עובד. <span class="muted">35 שניות, לא צריך סאונד.</span></h2>
       </div>
       <div class="fill demo-frame">
-        <video class="demo-video" controls autoplay muted loop playsinline preload="metadata" poster="assets/video/demo-he.jpg" aria-label="הדגמה: כתובית מופיעה 2.5 שניות לפני שהדובר מדבר. גוררים את הסרטון ל-Movie Doctor, הוא מוצא את ההיסט של 2.5 שניות, לוחצים תקן, ועכשיו הכתובית מופיעה בדיוק עם הדיבור.">
+        <video class="demo-video" controls autoplay muted loop playsinline preload="metadata" poster="assets/video/demo-he.webp" aria-label="הדגמה: כתובית מופיעה 2.5 שניות לפני שהדובר מדבר. גוררים את הסרטון ל-Movie Doctor, הוא מוצא את ההיסט של 2.5 שניות, לוחצים תקן, ועכשיו הכתובית מופיעה בדיוק עם הדיבור.">
           <source media="(orientation: portrait) and (max-width: 639px)" src="assets/video/demo-he-vertical.mp4" type="video/mp4">
           <source src="assets/video/demo-he.mp4" type="video/mp4">
         </video>

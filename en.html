@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://*.paypal.com https://*.paypalobjects.com; connect-src 'self' https://moviedoctor-api.michael-atias.co.il https://*.paypal.com; frame-src https://*.paypal.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://*.paypal.com https://*.paypalobjects.com; connect-src 'self' https://moviedoctor-api.michael-atias.co.il https://*.paypal.com; frame-src https://*.paypal.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Movie Doctor: sync repair for your videos</title>
@@ -21,9 +21,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://moviedoctor.michael-atias.co.il/#org", "name": "Movie Doctor", "url": "https://moviedoctor.michael-atias.co.il/", "logo": "https://moviedoctor.michael-atias.co.il/favicon.svg"}, {"@type": "SoftwareApplication", "@id": "https://moviedoctor.michael-atias.co.il/#app", "name": "Movie Doctor Pro", "alternateName": "Movie Doctor", "url": "https://moviedoctor.michael-atias.co.il/en.html", "inLanguage": "en", "applicationCategory": "MultimediaApplication", "applicationSubCategory": "Subtitle and audio sync repair", "operatingSystem": "Windows 10, Windows 11", "softwareVersion": "1.1.1", "image": "https://moviedoctor.michael-atias.co.il/share.jpg", "description": "A Windows desktop app that finds where subtitles or audio are out of sync in a movie or video, fixes it automatically and saves a corrected copy. Works offline. Fixes early or late subtitles (including drift that starts halfway), audio that does not match the lips and reversed Hebrew punctuation, and creates subtitles when a video has none. Not for phones or Mac.", "featureList": ["Sync subtitles that are early or late, including gradual drift", "Sync audio to lips", "Create subtitles from the dialogue", "Fix reversed Hebrew punctuation and garbled subtitle encoding", "Works offline; files never leave the PC"], "offers": {"@type": "Offer", "price": "39", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://moviedoctor.michael-atias.co.il/en.html#price", "description": "Lifetime licence, one payment, no subscription"}, "publisher": {"@id": "https://moviedoctor.michael-atias.co.il/#org"}}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Does it work without internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. After one download of about 10 GB, everything runs on your PC. Nothing is uploaded."}}, {"@type": "Question", "name": "What does my computer need?", "acceptedAnswer": {"@type": "Answer", "text": "A PC with Windows 10 or 11 (not a phone or a Mac). An NVIDIA graphics card makes it fastest; without one it works too, just slower."}}, {"@type": "Question", "name": "No subtitles for my movie?", "acceptedAnswer": {"@type": "Answer", "text": "It creates them from the dialogue, timed exactly to your copy (machine translation)."}}, {"@type": "Question", "name": "Can I install it on more than one PC?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on your own computers. The licence is personal, for you."}}]}]}</script>
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/instrument-sans-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -162,7 +161,7 @@
         <h2 id="demo-h">See it work. <span class="muted">35 seconds, no sound needed.</span></h2>
       </div>
       <div class="fill demo-frame">
-        <video class="demo-video" controls autoplay muted loop playsinline preload="metadata" poster="assets/video/demo-en.jpg" aria-label="Demo: a subtitle shows 2.5 seconds before the speaker talks. The video is dropped into Movie Doctor, it finds the 2.5 second offset, Fix it is pressed, and the subtitle now appears exactly with the speech.">
+        <video class="demo-video" controls autoplay muted loop playsinline preload="metadata" poster="assets/video/demo-en.webp" aria-label="Demo: a subtitle shows 2.5 seconds before the speaker talks. The video is dropped into Movie Doctor, it finds the 2.5 second offset, Fix it is pressed, and the subtitle now appears exactly with the speech.">
           <source media="(orientation: portrait) and (max-width: 639px)" src="assets/video/demo-en-vertical.mp4" type="video/mp4">
           <source src="assets/video/demo-en.mp4" type="video/mp4">
         </video>
