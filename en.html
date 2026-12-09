@@ -53,6 +53,7 @@
 <script src="assets/backgrounds/backgrounds.js"></script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js"><link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
 <style>
   /* page CSS: the hero window's place in its frame, one --p-h per card group */
   .hero__media .stage { position: absolute; inset: 0; }
@@ -92,15 +93,15 @@
 <!-- type: software
      deal: hero split, nav nav-mega, close close-type, footer footer-statement, rhythm space, buttons solid, mark initial,
            grounds paper (page), effect silk-folds in the hero frame
-     moments: liquid-type on the statement "Your original file stays untouched" (#original);
-              marquee-row of the formats it opens, last row of #how -->
+     moments: pinned-chapters on the three steps with real app screens (#how);
+              counter-rolls on the full-length test figures (#proof) -->
 
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">M</span>Movie Doctor</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#fixes">What it fixes</a></div>
+      <div class="nav__item"><a class="nav__link" href="#fixes">What it fixes</a></div><div class="nav__item"><a class="nav__link" href="#how">How it works</a></div>
       <div class="nav__item"><a class="nav__link" href="#price">Price</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
     </nav>
@@ -173,7 +174,7 @@
   <section class="section" id="fixes" aria-labelledby="fixes-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="fixes-h">What Movie Doctor fixes. <span class="muted">In three steps, with no settings.</span></h2>
+        <h2 id="fixes-h">What Movie Doctor fixes. <span class="muted">Four problems, one app.</span></h2>
       </div>
       <div class="grid fixes">
           <article class="fix span-6">
@@ -193,12 +194,45 @@
             <div><h3>Hebrew punctuation upside down</h3><p>Full stops back at the end. Reads right on a PC, a phone and a TV.</p></div>
           </article>
       </div>
-      <ol class="steps-line">
-        <li><b>1</b> Drop the video</li>
-        <li><b>2</b> Read what it found</li>
-        <li><b>3</b> Press Fix</li>
-      </ol>
-      <p class="fixes__note">Your original file stays untouched. A fixed copy is saved next to it.</p>
+    </div>
+  </section>
+
+  <!-- pinned-chapters: the three steps, each with a real screen of the app (captured from the app on a test clip) -->
+  <section class="section" id="how" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="how-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="how-h">How it works. <span class="muted">Three steps, no settings.</span></h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Drop in the video</h3><p>A movie or a clip from your PC, with its subtitle file or without. The original file is never changed.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><div class="appwin"><div class="appwin__bar" aria-hidden="true"><i></i><i></i><i></i><span>Movie Doctor Pro</span></div><img src="assets/app/app-1-drop-en.webp" alt="The Movie Doctor start screen: drop a movie here" width="1600" height="979" loading="lazy" decoding="async"></div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Read what it found</h3><p>In plain words: what is wrong and by how much. Here: subtitles 2.5 seconds early.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><div class="appwin"><div class="appwin__bar" aria-hidden="true"><i></i><i></i><i></i><span>Movie Doctor Pro</span></div><img src="assets/app/app-2-found-en.webp" alt="Movie Doctor found subtitles 2.5 seconds too early, with a Fix it button" width="1600" height="979" loading="lazy" decoding="async"></div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Press Fix</h3><p>A fixed copy is saved next to the original, and the app checks again that it is in sync.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><div class="appwin"><div class="appwin__bar" aria-hidden="true"><i></i><i></i><i></i><span>Movie Doctor Pro</span></div><img src="assets/app/app-3-done-en.webp" alt="Movie Doctor after the fix: everything fixed, with a button to play the fixed movie" width="1600" height="979" loading="lazy" decoding="async"></div></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- counter-rolls: the figures of the full-length test (created subtitles vs. a human subtitler) -->
+  <section class="section ground-inverse" id="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="proof-h">Tested on a full-length movie. <span class="muted">Subtitles created for a two-hour film, checked against a human subtitler&rsquo;s.</span></h2>
+      </div>
+      <div class="grid proof__stats" data-moment="counter-rolls">
+        <div class="proof__stat span-6"><p class="proof__fig"><span class="t-stat">97%</span></p><p class="t-small">of lines land on the same sentence as the human&rsquo;s</p></div>
+        <div class="proof__stat span-6"><p class="proof__fig"><span class="t-stat">0.04</span><span class="proof__unit">s</span></p><p class="t-small">median gap from the human&rsquo;s timing</p></div>
+        <div class="proof__stat span-6"><p class="proof__fig"><span class="t-stat">10</span><span class="proof__unit">min</span></p><p class="t-small">for the whole film on our test PC</p></div>
+        <div class="proof__stat span-6"><p class="proof__fig"><span class="t-stat">1,046</span></p><p class="t-small">subtitle lines created</p></div>
+      </div>
     </div>
   </section>
 

@@ -268,3 +268,53 @@ main > section#price > .wrap { height: auto; }
 .demo-video { display: block; max-width: 100%; max-height: 100cqh; width: auto; height: auto; border-radius: 20px; background: #eeeeeb;
   box-shadow: 0 24px 60px rgba(0,0,0,.12); }
 @media (max-width: 639px) { #demo { --hm: 1; } .demo-video { max-height: 72svh; } }
+
+/* ---------------------------------------------------------------- how it works: real app screens (pinned-chapters) */
+/* the app's own window: its dark ground (#111318, the app's theme BG), a title bar, the captured screen whole */
+.appwin { width: 100%; border-radius: 12px; overflow: hidden; background: #111318; border: 1px solid rgb(255 255 255 / .06);
+  box-shadow: 0 1px 0 rgb(255 255 255 / .06) inset, 0 40px 80px -30px rgb(0 0 0 / .55), 0 12px 24px -12px rgb(0 0 0 / .35); }
+.appwin__bar { display: flex; align-items: center; gap: 7px; height: 34px; padding-inline: 14px; background: #181b22; border-bottom: 1px solid rgb(255 255 255 / .06);
+  color: #9aa0ad; font: 500 12px/1 var(--font-text); direction: ltr; }
+.appwin__bar i { width: 10px; height: 10px; border-radius: 50%; background: #2b303b; }
+.appwin__bar span { margin-inline-start: 8px; }
+.appwin > img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 979; }
+#how .mo-pc__visual--lit { background: radial-gradient(120% 90% at 30% 20%, #f3d3c2 0%, #e9b9a1 45%, #d79a7e 100%); }
+#how .mo-pc__visual--lit .appwin { max-width: 94%; }
+@media (min-width: 1024px) { main #how[data-moment].is-live > .mo-pc__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+@media (max-width: 639px) { #how .mo-pc__visual--lit { aspect-ratio: auto; padding: 18px; } #how .mo-pc__visual--lit .appwin { max-width: 100%; } }
+/* right to left: the step's rule stands on the reading side */
+[dir="rtl"] [data-moment="pinned-chapters"] .mo-pc__step { border-left: 0; padding-left: 0; border-right: 2px solid var(--line); padding-right: var(--s-5); }
+[dir="rtl"] [data-moment="pinned-chapters"].is-live .mo-pc__step.is-on { border-right-color: var(--accent); }
+@media (min-width: 640px) { [dir="rtl"] [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__step { border-right: 0; padding-right: 0; } }
+
+/* ---------------------------------------------------------------- the full-length test (counter-rolls), dark band */
+#proof .section-head h2 { max-width: 22ch; }
+.proof__stats { row-gap: clamp(var(--s-5), 4svh, var(--s-8)); margin-top: auto; }
+.proof__stat { padding-top: clamp(var(--s-3), 2.2svh, var(--s-5)); gap: var(--s-2); }
+.proof__stat { border-top: 1px solid var(--line-strong, rgb(255 255 255 / .2)); padding-top: var(--s-5); display: grid; gap: var(--s-3); align-content: start; }
+.proof__fig { display: flex; align-items: baseline; gap: .18em; margin: 0; font-family: var(--font-display); font-weight: var(--display-weight);
+  font-size: clamp(56px, min(7.6vw, 10.5svh), 132px); line-height: 1; letter-spacing: -0.035em; color: var(--ink); }
+.proof__fig .t-stat { font: inherit; letter-spacing: inherit; direction: ltr; unicode-bidi: isolate; }
+.proof__unit { font-size: .38em; letter-spacing: 0; color: var(--muted); }
+.proof__stat:first-child .proof__fig { color: var(--accent); }
+.proof__stat .t-small { color: var(--muted); max-width: 24ch; }
+#proof > .wrap { display: flex; flex-direction: column; }
+@media (max-width: 639px) { .proof__stat { grid-column: 1 / -1; } .proof__stats { row-gap: var(--s-6); } }
+
+/* what it fixes: four large tiles that take the screen under the heading (the steps live in #how) */
+@media (min-width: 1024px) {
+  #fixes > .wrap { display: flex; flex-direction: column; }
+  #fixes .fixes { flex: 1 1 auto; min-height: 0; grid-auto-rows: 1fr; padding-bottom: clamp(var(--s-3), 3svh, var(--s-6)); }
+  #fixes .fix { grid-template-columns: 1fr; align-content: space-between; padding: clamp(var(--s-5), min(3vw, 4svh), var(--s-9)); }
+  #fixes .fix h3 { font: 500 clamp(22px, 1.9vw, 30px)/1.2 var(--font-display); letter-spacing: -0.015em; margin-bottom: var(--s-3); }
+  #fixes .fix p { font-size: var(--t-lead, 18px); max-width: 40ch; color: var(--muted); }
+  #fixes .fix__ic { width: 64px; height: 64px; border-radius: 16px; }
+  #fixes .fix__ic svg { width: 30px; height: 30px; }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  #fixes .fix { padding: 18px 24px; }
+  #fixes .fix__ic { width: 46px; height: 46px; border-radius: 12px; }
+  #fixes .fix__ic svg { width: 24px; height: 24px; }
+  #fixes .fix h3 { font-size: 21px; margin-bottom: 4px; }
+  #fixes .fix p { font-size: 15.5px; }
+}

@@ -54,6 +54,7 @@
 <script src="assets/backgrounds/backgrounds.js"></script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js"><link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
 <style>
   /* page CSS: the hero window's place in its frame, one --p-h per card group */
   .hero__media .stage { position: absolute; inset: 0; }
@@ -93,15 +94,15 @@
 <!-- type: software
      deal: hero split, nav nav-mega, close close-type, footer footer-statement, rhythm space, buttons solid, mark initial,
            grounds paper (page), effect silk-folds in the hero frame
-     moments: liquid-type on the statement "הקובץ המקורי שלך נשאר כמו שהוא" (#original);
-              marquee-row of the formats it opens, last row of #how -->
+     moments: pinned-chapters on the three steps with real app screens (#how);
+              counter-rolls on the full-length test figures (#proof) -->
 
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">דילוג לתוכן</a>
     <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">M</span>Movie Doctor</a>
     <nav class="nav__links" aria-label="ראשי">
-      <div class="nav__item"><a class="nav__link" href="#fixes">מה זה מתקן</a></div>
+      <div class="nav__item"><a class="nav__link" href="#fixes">מה זה מתקן</a></div><div class="nav__item"><a class="nav__link" href="#how">איך זה עובד</a></div>
       <div class="nav__item"><a class="nav__link" href="#price">מחיר</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">שאלות</a></div>
     </nav>
@@ -174,7 +175,7 @@
   <section class="section" id="fixes" aria-labelledby="fixes-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="fixes-h">מה Movie Doctor מתקן. <span class="muted">בשלושה שלבים, בלי הגדרות.</span></h2>
+        <h2 id="fixes-h">מה Movie Doctor מתקן. <span class="muted">ארבע בעיות, תוכנה אחת.</span></h2>
       </div>
       <div class="grid fixes">
           <article class="fix span-6">
@@ -194,12 +195,45 @@
             <div><h3>פיסוק הפוך בעברית</h3><p>הנקודה חוזרת לסוף השורה. נקרא נכון במחשב, בטלפון ובטלוויזיה.</p></div>
           </article>
       </div>
-      <ol class="steps-line">
-        <li><b>1</b> גוררים את הסרטון</li>
-        <li><b>2</b> קוראים מה הוא מצא</li>
-        <li><b>3</b> לוחצים תקן</li>
-      </ol>
-      <p class="fixes__note">הקובץ המקורי נשאר כמו שהוא. עותק מתוקן נשמר לידו.</p>
+    </div>
+  </section>
+
+  <!-- pinned-chapters: the three steps, each with a real screen of the app (captured from the app on a test clip) -->
+  <section class="section" id="how" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="how-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="how-h">איך זה עובד. <span class="muted">שלושה שלבים, בלי הגדרות.</span></h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>גוררים את הסרט</h3><p>סרט או סרטון מהמחשב, עם קובץ הכתוביות או בלעדיו. הקובץ המקורי לא משתנה.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><div class="appwin"><div class="appwin__bar" aria-hidden="true"><i></i><i></i><i></i><span>Movie Doctor Pro</span></div><img src="assets/app/app-1-drop-he.webp" alt="מסך הפתיחה של Movie Doctor: גרור לכאן סרט" width="1600" height="979" loading="lazy" decoding="async"></div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>קוראים מה הוא מצא</h3><p>במילים פשוטות: מה לא בסדר ובכמה. כאן: הכתוביות מקדימות ב-2.5 שניות.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><div class="appwin"><div class="appwin__bar" aria-hidden="true"><i></i><i></i><i></i><span>Movie Doctor Pro</span></div><img src="assets/app/app-2-found-he.webp" alt="Movie Doctor מצא שהכתוביות מופיעות 2.5 שניות מוקדם מדי, עם כפתור תקן" width="1600" height="979" loading="lazy" decoding="async"></div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>לוחצים תקן</h3><p>עותק מתוקן נשמר ליד המקור, והתוכנה בודקת שוב שהכול מסונכרן.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><div class="appwin"><div class="appwin__bar" aria-hidden="true"><i></i><i></i><i></i><span>Movie Doctor Pro</span></div><img src="assets/app/app-3-done-he.webp" alt="Movie Doctor אחרי התיקון: הכול תוקן, עם כפתור לנגן את הסרט המתוקן" width="1600" height="979" loading="lazy" decoding="async"></div></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- counter-rolls: the figures of the full-length test (created subtitles vs. a human subtitler) -->
+  <section class="section ground-inverse" id="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="proof-h">נבדק על סרט באורך מלא. <span class="muted">כתוביות שנוצרו לסרט של שעתיים, מול הכתוביות של מתרגם.</span></h2>
+      </div>
+      <div class="grid proof__stats" data-moment="counter-rolls">
+        <div class="proof__stat span-6"><p class="proof__fig"><span class="t-stat">97%</span></p><p class="t-small">מהשורות נופלות על אותו משפט כמו אצל המתרגם</p></div>
+        <div class="proof__stat span-6"><p class="proof__fig"><span class="t-stat">0.04</span><span class="proof__unit">שנ׳</span></p><p class="t-small">הפרש חציוני מהתזמון של המתרגם</p></div>
+        <div class="proof__stat span-6"><p class="proof__fig"><span class="t-stat">10</span><span class="proof__unit">דק׳</span></p><p class="t-small">לסרט כולו, במחשב הבדיקה שלנו</p></div>
+        <div class="proof__stat span-6"><p class="proof__fig"><span class="t-stat">1,046</span></p><p class="t-small">שורות כתוביות נוצרו</p></div>
+      </div>
     </div>
   </section>
 
