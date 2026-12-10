@@ -80,18 +80,17 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
 .tl__sub { display: flex; align-items: center; padding: 0 10px; background: rgb(244 197 66 / .14); border: 1px solid var(--sub); color: var(--sub);
   font: 500 12px/1 var(--font-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tl__sub[dir="rtl"] { justify-content: flex-start; }
-.tl__delta { position: absolute; top: 50%; left: .8%; translate: 0 -50%; font-size: 11px; color: var(--head); background: var(--panel); padding: 2px 4px; }
 .tl__status { display: flex; align-items: center; gap: 16px; padding: 9px 14px; font-size: 11px; color: var(--muted); position: relative; }
 .tl__status b { font-weight: 500; margin-inline-start: auto; }
 .tl__found { color: var(--head); }
 .tl__fixed { color: var(--wave); position: absolute; right: 14px; }
 /* at rest (reduced motion, no animation support): the fixed state */
 .tl__sub { transform: none; }
-.tl__delta, .tl__found { opacity: 0; }
+.tl__found { opacity: 0; }
 /* the loop: the subtitles sit 2.5 s early, the offset is measured, they snap into place, hold */
 @media (prefers-reduced-motion: no-preference) {
   .tl__sub { animation: tl-snap 7s cubic-bezier(.2, .8, .2, 1) .9s infinite both; }
-  .tl__delta, .tl__found { animation: tl-show 7s .9s infinite both; }
+  .tl__found { animation: tl-show 7s .9s infinite both; }
   .tl__fixed { animation: tl-hide 7s .9s infinite both; }
   .tl__head { animation: tl-play 7s linear .9s infinite both; }
 }
