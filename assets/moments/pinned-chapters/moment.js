@@ -39,6 +39,16 @@ export default function (root, opts, lib) {
   // screen and each step is a button that opens its lines and its screen
   const click = opts?.mode === 'click';
   if (click) root.classList.add('is-click');
+  // opts.auto (ms): in click mode the steps also advance on their own; a line fills down the open step for
+  // that time (its animationend moves on), paused while the pointer or focus is on the steps or the section is
+  // out of view; never under reduced motion
+  const auto = click && opts?.auto > 0 && !lib.reduced();
+  if (auto) root.style.setProperty('--mo-auto', opts.auto + 'ms');
+  let io = null, seen = false, held = false;
+  const pace = () => root.classList.toggle('is-held', !seen || held || document.hidden);
+  const list = root.querySelector('.mo-pc__steps');
+  const onEnd = e => { if (e.animationName === 'mo-pc-fill' && e.target.classList.contains('is-on')) { show((k + 1) % steps.length); sel(); } };
+  const hold_ = () => { held = true; pace(); }, free = () => { held = list.matches(':hover') || list.contains(document.activeElement); pace(); }, later = () => setTimeout(free);
   const heads = steps.map(s => s.querySelector('h3'));
   // each step's lines in a span of their own, so a closed step can collapse to nothing (moment.css)
   steps.forEach(s => {
@@ -65,7 +75,9 @@ export default function (root, opts, lib) {
     live = true;
     // the scrub first: if it throws (no IntersectionObserver), nothing has been moved or hidden yet
     if (click) heads.forEach((h, i) => { if (!h) return; h.setAttribute('role', 'button'); h.tabIndex = 0; h.onclick = () => { show(i); sel(); }; h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); sel(); } }; });
-    else scrubber = lib.scrub(root, p => show(Math.min(steps.length - 1, Math.floor(p * steps.length))));
+    if (auto) { root.classList.add('is-auto'); pace(); list.addEventListener('animationend', onEnd); list.addEventListener('pointerenter', hold_); list.addEventListener('pointerleave', free); list.addEventListener('focusin', hold_); list.addEventListener('focusout', later); document.addEventListener('visibilitychange', pace);
+      io = new IntersectionObserver(([en]) => { seen = en.intersectionRatio >= 0.5; pace(); }, { threshold: [0, 0.5, 1] }); io.observe(root); }
+    if (!click) scrubber = lib.scrub(root, p => show(Math.min(steps.length - 1, Math.floor(p * steps.length))));
     root.classList.add('is-live');
     grid?.setAttribute('data-edge-free', '');   // live the grid is one screen of a two-screen section: the layout check skips it (the rest rows are checked)
     figures.forEach(f => frame.append(f));
@@ -77,6 +89,7 @@ export default function (root, opts, lib) {
     root.classList.remove('is-live');
     grid?.removeAttribute('data-edge-free');
     scrubber?.destroy(); scrubber = null;
+    if (auto) { io?.disconnect(); io = null; root.classList.remove('is-auto', 'is-held'); list.removeEventListener('animationend', onEnd); list.removeEventListener('pointerenter', hold_); list.removeEventListener('pointerleave', free); list.removeEventListener('focusin', hold_); list.removeEventListener('focusout', later); document.removeEventListener('visibilitychange', pace); }
     heads.forEach(h => { if (!h) return; h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); h.onclick = h.onkeydown = null; });
     figures.forEach((f, n) => { homes[n].append(f); f.classList.remove('is-on', 'is-past'); });
     steps.forEach(s => s.classList.remove('is-on'));

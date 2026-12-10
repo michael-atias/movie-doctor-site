@@ -77,3 +77,11 @@ main [data-moment="pinned-chapters"][data-moment].is-live.is-click > .mo-pc__gri
 [data-moment="pinned-chapters"].is-click .mo-pc__step h3[role="button"] { cursor: pointer; border-radius: 4px; transition: color 200ms ease; }
 @media (hover: hover) { [data-moment="pinned-chapters"].is-click .mo-pc__step:not(.is-on) h3[role="button"]:hover { color: var(--ink); } }
 [data-moment="pinned-chapters"].is-click .mo-pc__step h3[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* auto: the open step's line fills over --mo-auto, then the next step opens (moment.js listens for its end) */
+[data-moment="pinned-chapters"].is-auto .mo-pc__step { position: relative; }
+[data-moment="pinned-chapters"].is-auto .mo-pc__step::after { content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: -2px; width: 2px; background: var(--sub, var(--accent)); transform: scaleY(0); transform-origin: top; }
+[data-moment="pinned-chapters"].is-auto .mo-pc__step.is-on::after { animation: mo-pc-fill var(--mo-auto, 5000ms) linear both; }
+[data-moment="pinned-chapters"].is-auto.is-held .mo-pc__step.is-on::after { animation-play-state: paused; }
+[data-moment="pinned-chapters"].is-auto .mo-pc__step.is-on { border-color: var(--line) !important; }
+@keyframes mo-pc-fill { to { transform: scaleY(1); } }

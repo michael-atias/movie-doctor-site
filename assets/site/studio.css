@@ -88,14 +88,14 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
 /* at rest (reduced motion, no animation support): the fixed state */
 .tl__sub { transform: none; }
 .tl__delta, .tl__found { opacity: 0; }
-/* the loop: the subtitles sit 2.4 s early, the offset is measured, they snap into place, hold */
+/* the loop: the subtitles sit 2.5 s early, the offset is measured, they snap into place, hold */
 @media (prefers-reduced-motion: no-preference) {
   .tl__sub { animation: tl-snap 7s cubic-bezier(.2, .8, .2, 1) .9s infinite both; }
   .tl__delta, .tl__found { animation: tl-show 7s .9s infinite both; }
   .tl__fixed { animation: tl-hide 7s .9s infinite both; }
   .tl__head { animation: tl-play 7s linear .9s infinite both; }
 }
-@keyframes tl-snap { 0%, 26% { transform: translateX(-4.8cqw); } 36%, 100% { transform: none; } }
+@keyframes tl-snap { 0%, 26% { transform: translateX(-8.33cqw); } 36%, 100% { transform: none; } }
 @keyframes tl-show { 0%, 30% { opacity: 1; } 36%, 100% { opacity: 0; } }
 @keyframes tl-hide { 0%, 30% { opacity: 0; } 36%, 100% { opacity: 1; } }
 @keyframes tl-play { from { left: 4%; } to { left: 96%; } }
@@ -164,7 +164,7 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
 /* ---------------------------------------------------------------- how it works (pinned-chapters) */
 .step-n { font: 500 12px var(--mono); color: var(--muted); margin-inline-end: 10px; vertical-align: 2px; }
 [data-moment="pinned-chapters"].is-live .mo-pc__step.is-on .step-n { color: var(--sub); }
-[data-moment="pinned-chapters"].is-live .mo-pc__step.is-on { border-color: var(--sub) !important; }
+[data-moment="pinned-chapters"].is-live:not(.is-auto) .mo-pc__step.is-on { border-color: var(--sub) !important; }
 #how .mo-pc__visual--lit { background: #0f1013; border: 1px solid var(--hair);
   background-image: linear-gradient(rgb(255 255 255 / .035) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .035) 1px, transparent 1px); background-size: 24px 24px; }
 
