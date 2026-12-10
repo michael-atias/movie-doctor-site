@@ -308,3 +308,23 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
 /* small print wraps evenly: no single word on its last line */
 .t-small { text-wrap: pretty; }
 #note-1 { display: inline-block; text-wrap: balance; }
+
+/* the close: heading, one line and the capsule, centred; the capsule a size up */
+.closing__cta.close--type { align-items: center; text-align: center; }
+.closing__cta.close--type .section-head { margin-inline: auto; }
+.closing__cta.close--type .section-head h2 { margin-inline: auto; text-wrap: balance; }
+.buy-row--close { margin-top: 0; }
+.buy-pill--lg { gap: 20px; padding: 10px; padding-inline-start: 12px; }
+.buy-pill--lg .buy-pill__icon { width: 48px; height: 48px; }
+.buy-pill--lg .buy-pill__text b { font-size: 17px; }
+.buy-pill--lg .buy-pill__text span { font-size: 14px; }
+.buy-pill--lg .buy-pill__price { font-size: 28px; padding-inline: 20px; }
+.buy-pill--lg .buy-pill__go { padding: 15px 26px; font-size: 17px; }
+@media (max-width: 639px) {
+  .buy-pill--lg { gap: 10px; padding: 8px; padding-inline-start: 8px; }
+  .buy-pill--lg .buy-pill__icon { width: 40px; height: 40px; }
+  .buy-pill--lg .buy-pill__text b { font-size: 15px; }
+  .buy-pill--lg .buy-pill__price { font-size: 20px; padding-inline: 10px; }
+  .buy-pill--lg .buy-pill__go { padding: 12px 18px; font-size: 15px; }
+}
+.closing__cta.close--type .section-head p { text-wrap: balance; margin-inline: auto; }
