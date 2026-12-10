@@ -35,6 +35,11 @@ export default function (root, opts, lib) {
   // the section stays exactly two screens (layout-v4.md: 1H or 2H), so the stage holds for one screen of scroll
   const hold = 1;
   root.style.setProperty('--mo-hold', String(hold));
+  // opts.mode 'click' (Movie Doctor, 2026-12-10): no scroll hold, the page never feels stuck; the section is one
+  // screen and each step is a button that opens its lines and its screen
+  const click = opts?.mode === 'click';
+  if (click) root.classList.add('is-click');
+  const heads = steps.map(s => s.querySelector('h3'));
   // each step's lines in a span of their own, so a closed step can collapse to nothing (moment.css)
   steps.forEach(s => {
     const p = s.querySelector('p');
@@ -48,6 +53,7 @@ export default function (root, opts, lib) {
   let live = false, scrubber = null, k = -1;
   const wide = () => matchMedia('(min-width: 1024px)').matches;
   const fits = () => !lib.reduced() && wide() && innerHeight >= 640;
+  const sel = () => { if (click) heads.forEach((h, n) => h?.setAttribute('aria-expanded', String(n === k))); };
   const show = i => {
     if (i === k) return;
     k = i;
@@ -58,11 +64,12 @@ export default function (root, opts, lib) {
     if (live) return;
     live = true;
     // the scrub first: if it throws (no IntersectionObserver), nothing has been moved or hidden yet
-    scrubber = lib.scrub(root, p => show(Math.min(steps.length - 1, Math.floor(p * steps.length))));
+    if (click) heads.forEach((h, i) => { if (!h) return; h.setAttribute('role', 'button'); h.tabIndex = 0; h.onclick = () => { show(i); sel(); }; h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); sel(); } }; });
+    else scrubber = lib.scrub(root, p => show(Math.min(steps.length - 1, Math.floor(p * steps.length))));
     root.classList.add('is-live');
     grid?.setAttribute('data-edge-free', '');   // live the grid is one screen of a two-screen section: the layout check skips it (the rest rows are checked)
     figures.forEach(f => frame.append(f));
-    show(0);   // step 1 open before the first scroll tick: a scrub that never ticks still shows a step and its visual
+    show(0); sel();   // step 1 open before the first scroll tick: a scrub that never ticks still shows a step and its visual
   };
   const rest = () => {
     if (!live) return;
@@ -70,6 +77,7 @@ export default function (root, opts, lib) {
     root.classList.remove('is-live');
     grid?.removeAttribute('data-edge-free');
     scrubber?.destroy(); scrubber = null;
+    heads.forEach(h => { if (!h) return; h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); h.onclick = h.onkeydown = null; });
     figures.forEach((f, n) => { homes[n].append(f); f.classList.remove('is-on', 'is-past'); });
     steps.forEach(s => s.classList.remove('is-on'));
     k = -1;

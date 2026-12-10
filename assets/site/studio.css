@@ -18,7 +18,7 @@ h1, h2, h3 { font-synthesis: none; }
 h1 { letter-spacing: -0.035em; }
 h2 { letter-spacing: -0.025em; }
 :lang(he) h1, :lang(he) h2 { letter-spacing: -0.01em; }
-h2 .muted { color: var(--muted); }
+h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each sentence of a two-part heading on its own line, never split mid-phrase */
 ::selection { background: var(--sub); color: #15130d; }
 
 /* the logo: three tracks, the subtitle one in place */

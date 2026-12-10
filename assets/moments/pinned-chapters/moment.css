@@ -70,3 +70,10 @@ main [data-moment="pinned-chapters"][data-moment].is-live > .mo-pc__grid { posit
   main [data-moment="pinned-chapters"][data-moment].is-live > .mo-pc__grid { position: static; height: auto; }
   [data-moment="pinned-chapters"] .mo-pc__step p, [data-moment="pinned-chapters"] .mo-pc__visual { transition: none !important; }
 }
+
+/* click mode: one screen, nothing sticks; the closed steps read as buttons */
+[data-moment="pinned-chapters"].is-live.is-click { height: auto; min-height: 100svh; }
+main [data-moment="pinned-chapters"][data-moment].is-live.is-click > .mo-pc__grid { position: relative; top: auto; height: 100svh; }
+[data-moment="pinned-chapters"].is-click .mo-pc__step h3[role="button"] { cursor: pointer; border-radius: 4px; transition: color 200ms ease; }
+@media (hover: hover) { [data-moment="pinned-chapters"].is-click .mo-pc__step:not(.is-on) h3[role="button"]:hover { color: var(--ink); } }
+[data-moment="pinned-chapters"].is-click .mo-pc__step h3[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
