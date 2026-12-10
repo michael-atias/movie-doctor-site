@@ -318,3 +318,6 @@ main > section#price > .wrap { height: auto; }
   #fixes .fix h3 { font-size: 21px; margin-bottom: 4px; }
   #fixes .fix p { font-size: 15.5px; }
 }
+
+/* the phone's hero ground as a ready picture (still.js) */
+.hero__media--still { background: url(silk-still.webp) center / cover no-repeat, #e7b39b; border-radius: var(--r-lg); overflow: hidden; }
