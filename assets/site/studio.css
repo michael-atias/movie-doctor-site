@@ -179,7 +179,7 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
 :lang(he) .readout__unit { order: -1; }
 .readout:first-child .readout__num { color: var(--wave); }
 .readout .t-small { color: var(--muted); max-width: 26ch; margin: 0; }
-.proof__note { margin: var(--s-4) 0 0; font-size: 12px; color: var(--muted); }
+.proof__note { margin: var(--s-4) 0 0; font-size: 12px; color: var(--muted); text-wrap: balance; }
 
 /* ---------------------------------------------------------------- price: an export panel */
 #price .card--plan.is-featured { background: var(--panel); border: 1px solid var(--sub); box-shadow: 0 0 0 4px rgb(244 197 66 / .08); }
@@ -267,3 +267,44 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
 /* Hebrew words in a mono line read in the text face */
 :lang(he) .hero-facts dd, :lang(he) .hero__kicker span:not(:first-child), :lang(he) .proof__note { font-family: var(--font-text); letter-spacing: 0; }
 :lang(he) .hero__kicker { text-transform: none; }
+
+/* ---------------------------------------------------------------- the buy capsule (after the demo and the proof) */
+.buy-row { display: flex; justify-content: center; margin-top: clamp(16px, 3svh, 32px); flex: none; }
+.buy-pill { --glow: rgb(244 197 66 / .22); display: inline-flex; align-items: center; gap: 16px; padding: 8px; padding-inline-start: 10px;
+  border-radius: 999px; background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--hair-2); color: var(--ink);
+  text-decoration: none; box-shadow: 0 1px 0 rgb(255 255 255 / .06) inset, 0 18px 50px -18px var(--glow);
+  transition: transform 220ms cubic-bezier(.2, .8, .2, 1), box-shadow 220ms ease, border-color 220ms ease; }
+.buy-pill__icon { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #0d0e10; border: 1px solid var(--hair-2); }
+.buy-pill__text { display: grid; gap: 1px; line-height: 1.25; }
+.buy-pill__text b { font-weight: 600; font-size: 15px; white-space: nowrap; }
+.buy-pill__text span { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.buy-pill__price { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; padding-inline: 16px; border-inline-start: 1px solid var(--hair-2); }
+.buy-pill__go { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
+  background: var(--sub); color: #15130d; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.buy-pill__go svg { width: 16px; height: 16px; transition: transform 220ms cubic-bezier(.2, .8, .2, 1); }
+[dir="rtl"] .buy-pill__go svg { scale: -1 1; }
+@media (hover: hover) {
+  .buy-pill:hover { transform: translateY(-2px); border-color: rgb(244 197 66 / .45); --glow: rgb(244 197 66 / .4); }
+  .buy-pill:hover .buy-pill__go svg { transform: translateX(3px); }
+}
+.buy-pill:active { transform: translateY(0) scale(.985); transition-duration: 90ms; }
+.buy-pill:focus-visible { outline: 2px solid var(--sub); outline-offset: 4px; }
+/* a light sweeps across the button now and then, so the eye finds it */
+@media (prefers-reduced-motion: no-preference) {
+  .buy-pill__go::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .55) 50%, transparent 70%);
+    translate: -120% 0; animation: buy-sheen 4.5s ease-in-out 1.5s infinite; }
+}
+@keyframes buy-sheen { 0% { translate: -120% 0; } 22%, 100% { translate: 120% 0; } }
+@media (max-width: 639px) {
+  .buy-row { margin-top: 14px; }
+  .buy-pill { width: 100%; gap: 10px; padding-inline-start: 8px; }
+  .buy-pill__text { flex: 1; min-width: 0; }
+  .buy-pill__text span { display: none; }
+  .buy-pill__price { padding-inline: 10px; font-size: 18px; }
+  .buy-pill__go { padding: 11px 16px; }
+}
+@media (max-width: 400px) { .buy-pill__icon { display: none; } .buy-pill { padding-inline-start: 16px; } }
+
+/* small print wraps evenly: no single word on its last line */
+.t-small { text-wrap: pretty; }
+#note-1 { display: inline-block; text-wrap: balance; }
