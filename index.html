@@ -57,33 +57,10 @@
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <style>
-  /* page CSS: the hero window's place in its frame, one --p-h per card group */
-  .hero__media .stage { position: absolute; inset: 0; }
-  .hero__media .at-corner { --ax: 48px; --ay: 56px; width: 560px; }
-  #features .panel { --p-h: 300px; }
-  #how .panel { --p-h: 236px; }
-  #how .mo-row { margin-top: var(--s-7); }
-  .hw-logos { display: flex; align-items: center; gap: var(--s-5); flex-wrap: wrap; padding: var(--s-4) 0; }
-  .hw-logos .ic-wide { width: auto; height: 22px; }
+  /* page CSS */
   .after-pay { margin: 0; padding: 0; list-style-position: inside; display: grid; gap: var(--s-2); }
-  #how [data-moment="marquee-row"] { overflow: hidden; }
-  @media (max-width: 1279px) {
-    .hero__media .at-corner { --ax: 32px; --ay: 40px; width: 500px; }
-    #features .panel { --p-h: 220px; }
-    #how .panel { --p-h: 200px; }
-  }
-  @media (min-width: 640px) and (max-width: 1279px) { #how { --h: 2 } #features .card.is-phone-skip { display: none; } }
-  @media (min-width: 640px) and (max-width: 1023px) { #how .panel { --p-h: 280px; } }
-  @media (min-width: 1024px) and (max-width: 1279px) { #features .panel { --p-h: 220px; }  #price .hw-logos { display: none; } }
   @media (max-width: 639px) {
-    .hero__media .at-corner { --ax: 16px; --ay: 20px; width: 340px; }
-    #features .panel { --p-h: 176px; }
-    #features .card.is-phone-skip { display: none; }
-    #how { --hm: 2 } #price { --hm: 2 } #faq { --hm: 2 }
-    #how .panel { --p-h: 180px; }
-    #features .timeline .subs, #features .punct__row:nth-child(n+5), #features .lips__wave + .lips__read ~ * { display: none; }
-    #features .timeline__row:nth-child(3) { display: none; }
-    #original .mo-lt__type { font-size: 56px; line-height: 1.02; }
+    #how { --hm: 2 } #price { --hm: 2 }
     .nav__actions .nav__link[hreflang] { display: none; }
   }
   @media (max-width: 380px) {
@@ -94,8 +71,8 @@
 <body>
 <!-- type: software
      deal: hero split, nav nav-mega, close close-type, footer footer-statement, rhythm space, buttons solid, mark initial,
-           grounds paper (page), effect silk-folds in the hero frame
-     moments: pinned-chapters on the three steps with real app screens (#how);
+           grounds paper (page); hero: the live timeline (tools/build_studio.py)
+     moments: pinned-chapters (click + follows the scroll) on the three steps with real app screens (#how);
               the full-length test figures stand in #proof (no roll) -->
 
 <header class="nav">

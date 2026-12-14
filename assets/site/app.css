@@ -302,4 +302,3 @@ main > section#price > .wrap { height: auto; }
 @media (max-width: 639px) { .proof__stat { grid-column: 1 / -1; } .proof__stats { row-gap: var(--s-6); } }
 
 /* the phone's hero ground as a ready picture (still.js) */
-.hero__media--still { background: url(silk-still.webp) center / cover no-repeat, #e7b39b; border-radius: var(--r-lg); overflow: hidden; }
