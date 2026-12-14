@@ -18,6 +18,17 @@ const T = he ? {
   bit: (c, a, p) => `Your order code: <b>${c}</b><br>Pay <b>₪${a}</b> with Bit ${p ? `to <b>${p}</b>` : ''} and write the code in the note.<br>Once we see the payment we e-mail your key and download link, within one working day.`,
 };
 
+/* Counting the steps to a sale: a number per step and day, no cookie, id or address (privacy.html says so).
+   Which buy button was pressed: buy_nav, buy_hero, buy_bar (phone bar), buy_close, or the section's id. */
+const hit = (ev) => { try { navigator.sendBeacon(API + '/api/hit?e=' + ev); } catch { /* counting never blocks buying */ } };
+document.addEventListener('click', (e) => {
+  const a = e.target.closest?.('a[href="#price"]:is(.btn, .buy-pill)');
+  if (!a) return;
+  const where = a.closest('.actionbar') ? 'bar' : a.closest('header') ? 'nav' : a.closest('.hero') ? 'hero'
+    : a.closest('.closing__cta, .closing') ? 'close' : (a.closest('section[id]')?.id || 'page');
+  hit('buy_' + where.replace(/[^a-z]/g, '').slice(0, 8));
+});
+
 const box = document.querySelector('[data-pay]');
 const msg = box?.querySelector('[data-pay-msg]');
 const say = (t) => { if (msg) msg.textContent = t; };
@@ -44,6 +55,7 @@ async function post(path, body) {
 
 box?.querySelector('[data-paypal-open]')?.addEventListener('click', async (e) => {
   if (!PAYPAL_CLIENT_ID) { say(T.notReady); return; }
+  hit('pay_reveal');
   const btn = e.currentTarget, holder = box.querySelector('#paypal-buttons');
   btn.disabled = true; say(T.loading);
   try {
@@ -64,6 +76,7 @@ box?.querySelector('[data-paypal-open]')?.addEventListener('click', async (e) =>
 
 const bitForm = box?.querySelector('[data-bit-form]');
 box?.querySelector('[data-bit-open]')?.addEventListener('click', (e) => {
+  hit('bit_reveal');
   bitForm.hidden = false; e.currentTarget.hidden = true; bitForm.querySelector('input')?.focus();
 });
 bitForm?.addEventListener('submit', async (e) => {

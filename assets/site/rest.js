@@ -185,10 +185,10 @@ if (st.resting) {
   root.classList.add('is-resting');
   var css = document.createElement('style');
   css.textContent = 'html.is-resting body > *:not(#rest){display:none!important}' +
-    '#rest{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:#eeeeeb;color:#1c1d1f;font:17px/1.6 "Instrument Sans","IBM Plex Sans Hebrew",system-ui,"Segoe UI",Arial,sans-serif}' +
-    '#rest main{max-width:540px;background:#f8f8f6;border-radius:18px;padding:36px 28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.08)}' +
-    '#rest h1{margin:0 0 8px;font-size:2rem;font-weight:600}#rest .en{margin-top:22px;padding-top:16px;border-top:1px solid #ddd;color:#5c5e62;font-size:.95rem}' +
-    '#rest nav{margin-top:18px;font-size:.9rem;color:#5c5e62}#rest a{color:inherit}';
+    '#rest{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:#0e0f11;color:#eceae4;font:17px/1.6 "Instrument Sans","IBM Plex Sans Hebrew",system-ui,"Segoe UI",Arial,sans-serif}' +
+    '#rest main{max-width:540px;background:#15171a;border:1px solid rgb(255 255 255 / .08);border-radius:18px;padding:36px 28px;text-align:center}' +
+    '#rest h1{margin:0 0 8px;font-size:2rem;font-weight:600}#rest .en{margin-top:22px;padding-top:16px;border-top:1px solid rgb(255 255 255 / .1);color:#93959a;font-size:.95rem}' +
+    '#rest nav{margin-top:18px;font-size:.9rem;color:#93959a}#rest a{color:inherit}';
   document.head.appendChild(css);
   var fmt = function (lang) {
     return new Intl.DateTimeFormat(lang, { timeZone: 'Asia/Jerusalem', weekday: 'long', hour: '2-digit', minute: '2-digit', hour12: false }).format(st.endsAt);

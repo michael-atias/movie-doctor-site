@@ -299,6 +299,8 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
   .buy-pill__go { padding: 11px 16px; }
 }
 @media (max-width: 400px) { .buy-pill__icon { display: none; } .buy-pill { padding-inline-start: 16px; } }
+/* the smallest phones (320-359px): the product name gives way so price and the action fit on one line */
+@media (max-width: 359px) { .buy-pill__text { display: none; } .buy-pill__price { flex: 1; border-inline-start: 0; padding-inline-start: 0; } }
 
 /* small print wraps evenly: no single word on its last line */
 .t-small { text-wrap: pretty; }
