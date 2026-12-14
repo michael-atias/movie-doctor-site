@@ -61,7 +61,7 @@ export default function (root, opts, lib) {
   let live = false, scrubber = null, k = -1;
   const wide = () => matchMedia('(min-width: 1024px)').matches;
   const fits = () => !lib.reduced() && wide() && innerHeight >= 640;
-  const sel = () => { if (click) heads.forEach((h, n) => h?.setAttribute('aria-expanded', String(n === k))); };
+  const sel = () => { if (click) heads.forEach((h, n) => h?.querySelector('.mo-pc__btn')?.setAttribute('aria-expanded', String(n === k))); };
   const show = i => {
     if (i === k) return;
     k = i;
@@ -72,7 +72,10 @@ export default function (root, opts, lib) {
     if (live) return;
     live = true;
     // the scrub first: if it throws (no IntersectionObserver), nothing has been moved or hidden yet
-    if (click) heads.forEach((h, i) => { if (!h) return; h.setAttribute('role', 'button'); h.tabIndex = 0; h.onclick = () => { show(i); sel(); }; h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); sel(); } }; });
+    // click mode: a real <button> inside each step heading (a heading may not take role=button)
+    if (click) heads.forEach((h, i) => { if (!h) return; let b = h.querySelector('.mo-pc__btn');
+      if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'mo-pc__btn'; while (h.firstChild) b.append(h.firstChild); h.append(b); }
+      b.onclick = () => { show(i); sel(); }; });
     if (flow) { addEventListener('scroll', onScroll, { passive: true }); fLast = -1; fRead(); }
     if (!click) scrubber = lib.scrub(root, p => show(Math.min(steps.length - 1, Math.floor(p * steps.length))));
     root.classList.add('is-live');
@@ -87,7 +90,7 @@ export default function (root, opts, lib) {
     grid?.removeAttribute('data-edge-free');
     scrubber?.destroy(); scrubber = null;
     if (flow) { removeEventListener('scroll', onScroll); cancelAnimationFrame(fRaf); fRaf = 0; }
-    heads.forEach(h => { if (!h) return; h.removeAttribute('role'); h.removeAttribute('tabindex'); h.removeAttribute('aria-expanded'); h.onclick = h.onkeydown = null; });
+    heads.forEach(h => { const b = h?.querySelector('.mo-pc__btn'); if (!b) return; while (b.firstChild) h.insertBefore(b.firstChild, b); b.remove(); });
     figures.forEach((f, n) => { homes[n].append(f); f.classList.remove('is-on', 'is-past'); });
     steps.forEach(s => s.classList.remove('is-on'));
     k = -1;

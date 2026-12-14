@@ -74,7 +74,7 @@ main [data-moment="pinned-chapters"][data-moment].is-live > .mo-pc__grid { posit
 /* click mode: one screen, nothing sticks; the closed steps read as buttons */
 [data-moment="pinned-chapters"].is-live.is-click { height: auto; min-height: 100svh; }
 main [data-moment="pinned-chapters"][data-moment].is-live.is-click > .mo-pc__grid { position: relative; top: auto; height: 100svh; }
-[data-moment="pinned-chapters"].is-click .mo-pc__step h3[role="button"] { cursor: pointer; border-radius: 4px; transition: color 200ms ease; }
-@media (hover: hover) { [data-moment="pinned-chapters"].is-click .mo-pc__step:not(.is-on) h3[role="button"]:hover { color: var(--ink); } }
-[data-moment="pinned-chapters"].is-click .mo-pc__step h3[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+[data-moment="pinned-chapters"].is-click .mo-pc__btn { all: unset; display: block; width: 100%; cursor: pointer; border-radius: 4px; font: inherit; color: inherit; transition: color 200ms ease; }
+@media (hover: hover) { [data-moment="pinned-chapters"].is-click .mo-pc__step:not(.is-on) .mo-pc__btn:hover { color: var(--ink); } }
+[data-moment="pinned-chapters"].is-click .mo-pc__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 

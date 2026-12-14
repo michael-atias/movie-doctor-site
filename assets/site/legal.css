@@ -1,4 +1,10 @@
-/* the small legal pages: one readable column on the page's ground */
+/* the small inner pages (legal, help, download): one readable column on the site's graphite ground */
+:root { color-scheme: dark; --wave: #5fd4a0; --sub: #f4c542; }
+.mark-tl { position: relative; width: 22px; height: 22px; flex: none; }
+.mark-tl i { position: absolute; height: 4px; border-radius: 2px; inset-inline-start: 0; }
+.mark-tl i:nth-child(1) { top: 3px; width: 22px; background: var(--wave); }
+.mark-tl i:nth-child(2) { top: 10px; width: 14px; inset-inline-start: 4px; background: var(--sub); }
+.mark-tl i:nth-child(3) { top: 17px; width: 18px; background: var(--ink); opacity: .45; }
 .legal { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
 .legal .wrap > * { max-width: 760px; }
 .legal h1 { font: var(--display-weight) clamp(34px, 2.5vw + 18px, 52px)/1.08 var(--font-display); letter-spacing: var(--display-tracking); margin: 0 0 var(--s-4); }
@@ -20,9 +26,9 @@
 .legal .dl { list-style: none; padding: 0; display: grid; gap: var(--s-4); margin: var(--s-6) 0; }
 .legal .dl li { display: flex; align-items: center; gap: var(--s-4); flex-wrap: wrap; }
 .legal .dlkey { display: grid; gap: var(--s-3); margin: var(--s-6) 0; max-width: 640px; }
-.legal .dlkey textarea { font: 13px/1.5 var(--font-mono, monospace); padding: var(--s-3); border-radius: var(--r-sm); border: 1px solid color-mix(in oklab, var(--ink) 25%, transparent); background: #fff; color: var(--ink); resize: vertical; }
+.legal .dlkey textarea { font: 13px/1.5 var(--font-mono, monospace); padding: var(--s-3); border-radius: var(--r-sm); border: 1px solid color-mix(in oklab, var(--ink) 25%, transparent); background: var(--surface); color: var(--ink); resize: vertical; }
 .legal .dlkey .btn { justify-self: start; }
-.legal .dlkey__err { color: #b3261e; margin: 0; }
+.legal .dlkey__err { color: #ff8a75; margin: 0; }
 
 /* the creator credit at the foot of the inner pages */
 .credit { padding: var(--s-6) 0 var(--s-8); border-top: 1px solid var(--line); color: var(--muted); font-size: var(--t-small); }
