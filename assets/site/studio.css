@@ -325,3 +325,10 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
   .buy-pill--lg .buy-pill__go { padding: 12px 18px; font-size: 15px; }
 }
 .closing__cta.close--type .section-head p { text-wrap: balance; margin-inline: auto; }
+
+/* the close and footer are the page's last block: on wide screens they keep at least one screen and grow
+   rather than lay the link columns under the buy pill on a short laptop screen (1366x768, 1440x700) */
+@media (min-width: 1280px) {
+  footer.closing.footer--statement { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  footer.closing.footer--statement > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
