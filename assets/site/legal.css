@@ -35,3 +35,13 @@
 .credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px;
   display: inline-block; padding: 13px 4px; margin: -13px -4px; }   /* a 44px tap target, same line height */
 .credit a:hover { color: var(--ink); }
+
+/* screenshots in the install guide: the real window, framed, full column width */
+.legal img.shot { display: block; width: 100%; height: auto; margin: var(--s-4) 0 var(--s-6);
+  border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); border-radius: var(--r-md); }
+.legal img.shot--narrow { max-width: 560px; }
+.legal .steps > li::marker { font-weight: 600; color: var(--accent); }
+/* the system resets list markers; the guides need their numbers and bullets back */
+.legal ol:not(.dl) { list-style: decimal; }
+.legal ul:not(.related) { list-style: disc; }
+.legal .box { margin: var(--s-5) 0; }
