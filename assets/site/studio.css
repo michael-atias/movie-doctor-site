@@ -209,6 +209,37 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
 .lib__line--ok span { color: var(--wave); }
 :lang(he) .lib__line span { font-family: var(--font-text); }
 #library .proof__note { margin-top: var(--s-5); }
+/* ---------------------------------------------------------------- family viewing: one film, the scenes found, three choices */
+#family > .wrap { display: flex; flex-direction: column; justify-content: center; }
+.fam__pane { flex: none; }
+.fam__tl { padding: 16px 18px 18px; display: grid; gap: 8px; }
+.fam__track { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 12px; }
+.fam__track > span { font: 500 11px var(--mono); letter-spacing: .04em; color: var(--muted); }
+:lang(he) .fam__track > span { font-family: var(--font-text); letter-spacing: 0; font-size: 12px; }
+.fam__lane { position: relative; height: 26px; border-radius: 4px; }
+.fam__lane > i { position: absolute; top: 0; bottom: 0; left: var(--l); width: var(--w); border-radius: 3px; font-style: normal; }
+.fam__ruler .fam__lane { height: 14px; }
+.fam__ruler .fam__lane span { position: absolute; left: var(--l); font: 500 10px var(--mono); color: var(--muted); transform: translateX(-50%); }
+.fam__ruler .fam__lane span:first-child { transform: none; }
+.fam__ruler .fam__lane span:last-child { transform: translateX(-100%); }
+.fam__film { left: 0 !important; width: 100% !important; background: repeating-linear-gradient(90deg, #2a2d33 0 22px, #24272c 22px 23px); }
+.fam__hit { background: rgb(255 91 53 / .22); box-shadow: inset 0 0 0 1px var(--head); }
+.fam__seg { background: repeating-linear-gradient(90deg, #2a2d33 0 22px, #24272c 22px 23px); box-shadow: inset 0 0 0 1px var(--hair-2); }
+.fam__black { background: #000; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); }
+.fam__cover { background: repeating-linear-gradient(90deg, #2a2d33 0 22px, #24272c 22px 23px); }
+.fam__cover::after { content: ""; position: absolute; inset: 5px 22%; border-radius: 2px; background: #6f7b90; }
+.fam__lane--a1 svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--wave); opacity: .9; }
+.fam__mute { left: var(--l); width: 2px !important; margin-left: -1px; background: var(--head); }
+.fam__sub { background: rgb(244 197 66 / .16); box-shadow: inset 0 0 0 1px var(--sub); top: 4px !important; bottom: 4px !important; }
+.fam__sub--bleep { display: grid; place-items: center; color: var(--sub); font: 600 11px/1 var(--mono); }
+#family .proof__note { margin-top: var(--s-5); font-size: 13px; max-width: 110ch; }
+@media (max-width: 639px) {
+  .fam__tl { padding: 12px; gap: 6px; }
+  .fam__track { grid-template-columns: 56px 1fr; gap: 8px; }
+  .fam__lane { height: 22px; }
+  .fam__ruler .fam__lane span:nth-child(even) { display: none; }
+  .fam__sub--bleep { font-size: 0; background: rgb(244 197 66 / .55); }
+}
 /* a short screen: the facts repeat the paragraph, so they give way and the section stays one screen */
 @media (max-height: 820px) and (max-width: 1365px) { .lib__facts { display: none; } }
 @media (max-width: 1023px) {
@@ -388,3 +419,7 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
   footer.closing.footer--statement { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
   footer.closing.footer--statement > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
 }
+
+/* five nav links don't fit beside the language and buy buttons below 1280px: "How it works" gives way (the page
+   shows it right after the problems anyway) */
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__links .nav__item:has(> a[href="#how"]) { display: none; } }
