@@ -120,6 +120,14 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
 .fixes .fix { display: flex; flex-direction: column; gap: var(--s-3); padding: clamp(18px, 2vw, 28px); border: 0; border-radius: 0; background: none; border-inline-start: 1px solid var(--hair); }
 .fixes .fix:nth-child(odd) { border-inline-start: 0; }
 .fixes .fix:nth-child(n+3) { border-top: 1px solid var(--hair); }
+/* six problems: three across on a desktop, two rows */
+@media (min-width: 1024px) {
+  .fixes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fixes .fix:nth-child(odd) { border-inline-start: 1px solid var(--hair); }
+  .fixes .fix:nth-child(3n+1) { border-inline-start: 0; }
+  .fixes .fix:nth-child(n+3) { border-top: 0; }
+  .fixes .fix:nth-child(n+4) { border-top: 1px solid var(--hair); }
+}
 .fix__tag { display: flex; gap: 10px; font: 500 11px/1 var(--mono); letter-spacing: .06em; color: var(--muted); margin: 0; direction: ltr; justify-content: flex-start; }
 :lang(he) .fix__tag { justify-content: flex-end; }
 .fix__tag span { color: var(--sub); }
@@ -140,6 +148,15 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
 .d-mouth { fill: #c9ccd3; opacity: .55; }
 .d-lab { fill: var(--muted); font: 500 11px var(--mono); }
 .d-lab--err { fill: var(--head); }
+.d-lab--ok { fill: var(--wave); }
+.d-px { fill: var(--sub); opacity: .75; }
+.d-arrow { stroke: var(--muted); stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.d-txt { fill: #fff; font: 600 17px "IBM Plex Sans Hebrew", var(--font-text); }
+.d-bad { fill: rgb(255 91 53 / .08); stroke: var(--head); }
+.d-good { fill: rgb(95 212 160 / .1); stroke: var(--wave); }
+.d-code { font: 500 12px var(--mono); }
+.d-code--bad { fill: #ffb4a1; }
+.d-code--good { fill: var(--wave); }
 /* the drift and the a/v drawings move once the section is on screen: the subs and the sound go back */
 @media (prefers-reduced-motion: no-preference) {
   .fix__fig .d-sub:not(.d-sub--still) { transform: translateX(var(--d)); animation: d-back 4s cubic-bezier(.2, .8, .2, 1) 1s infinite both; }
@@ -166,6 +183,45 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
 
 /* ---------------------------------------------------------------- the full-length test: a readout */
 #proof > .wrap { display: flex; flex-direction: column; }
+
+/* ---------------------------------------------------------------- the folder that fixes itself */
+#library > .wrap { display: flex; flex-direction: column; justify-content: center; }
+.lib { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 4vw, 64px); align-items: center; }
+.lib__text h2 { margin: 0; max-width: 18ch; }
+.lib__lead { color: var(--muted); margin: var(--s-4) 0 0; max-width: 46ch; }
+.lib__facts { display: grid; gap: 14px; margin: var(--s-5) 0 0; }
+.lib__facts dt { font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lib__facts dd { margin: 3px 0 0; color: var(--ink); font-size: 15px; }
+.lib__panes { display: grid; gap: 16px; }
+.lib__pane { flex: none; }
+.lib__tree, .lib__log { list-style: none; margin: 0; padding: 14px 18px 16px; display: grid; gap: 9px; font-size: 13px; }
+.lib__tree li { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+.lib__dir { color: var(--muted) !important; }
+.lib__d1 { padding-left: 20px; }
+.lib__d2 { padding-left: 40px; }
+.lib__dim, .lib__dim span { color: var(--muted) !important; }
+.lib__tag { font: 500 11px var(--mono); padding: 2px 8px; border-radius: 99px; border: 1px solid var(--hair-2); color: var(--muted); margin-left: auto; }
+.lib__dir .lib__tag { margin-inline-start: 0; margin-left: auto; }
+.lib__tag--ok { color: var(--wave); border-color: rgb(95 212 160 / .5); }
+.lib__line { display: grid; grid-template-columns: 74px 1fr; gap: 14px; align-items: baseline; color: var(--ink); }
+.lib__line time { color: var(--muted); font-size: 12px; }
+.lib__line--err span { color: var(--head); }
+.lib__line--ok span { color: var(--wave); }
+:lang(he) .lib__line span { font-family: var(--font-text); }
+#library .proof__note { margin-top: var(--s-5); }
+/* a short screen: the facts repeat the paragraph, so they give way and the section stays one screen */
+@media (max-height: 820px) and (max-width: 1365px) { .lib__facts { display: none; } }
+@media (max-width: 1023px) {
+  .lib { grid-template-columns: 1fr; }
+  .lib__text h2 { max-width: none; }
+}
+.lib__tag { white-space: nowrap; }
+@media (max-width: 639px) {
+  .lib__tree, .lib__log { font-size: 12px; padding: 12px 14px 14px; }
+  .lib__d1 { padding-left: 12px; }
+  .lib__d2 { padding-left: 24px; }
+  .lib__line { grid-template-columns: 62px 1fr; gap: 10px; }
+}
 .readouts { margin-top: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--hair); border-radius: var(--r-panel); background: var(--panel); overflow: hidden; }
 .readout { padding: clamp(18px, 2.4vw, 32px); border-inline-start: 1px solid var(--hair); display: grid; gap: var(--s-3); align-content: start; }
 .readout:first-child { border-inline-start: 0; }
