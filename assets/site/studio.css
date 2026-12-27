@@ -423,3 +423,6 @@ h2 .muted { color: var(--muted); display: block; text-wrap: balance; } /* each s
 /* five nav links don't fit beside the language and buy buttons below 1280px: "How it works" gives way (the page
    shows it right after the problems anyway) */
 @media (min-width: 1024px) and (max-width: 1279px) { .nav__links .nav__item:has(> a[href="#how"]) { display: none; } }
+
+/* five questions beside the price still fit one screen */
+#price .faq > .faq__item { padding-block: var(--s-4); }
