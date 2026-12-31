@@ -35,15 +35,21 @@
   --display-weight: 600; --display-tracking: -0.012em;
 }
 .cta { margin: 40px 0 8px; padding: 24px; border-radius: 16px; background: var(--p-surface); }
-.cta h2 { margin-top: 0; }
+.legal .cta h2 { margin-top: 0; }
+/* inside a sentence a link is text; only the list of guides keeps the arrow and the big tap area */
+.legal :is(p, li) > .link { display: inline; }
+.legal :is(p, li) > .link::after { content: none; }
+.legal .related > li > .link { display: inline-flex; }
+.legal .related > li > .link::after { content: "→"; }
+[dir="rtl"] .legal .related > li > .link::after { content: "←"; }
 .cta .btn { margin-top: 8px; }
 .crumbs { font-size: 14px; color: var(--p-muted); margin-bottom: 8px; }
 .crumbs a { color: inherit; }
 .related li { margin: 6px 0; }
 kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: var(--p-surface); border: 1px solid rgb(255 255 255 / .14); }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Hebrew subtitles with punctuation in the wrong place","inLanguage":"en","dateModified":"2026-11-25","author":{"@type":"Organization","name":"Movie Doctor"},"publisher":{"@type":"Organization","name":"Movie Doctor"},"mainEntityOfPage":"https://moviedoctor.michael-atias.co.il/help-hebrew-punctuation-en.html"}</script>
-<link rel="stylesheet" href="assets/site/legal.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Hebrew subtitles with punctuation in the wrong place","inLanguage":"en","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Movie Doctor"},"publisher":{"@type":"Organization","name":"Movie Doctor"},"mainEntityOfPage":"https://moviedoctor.michael-atias.co.il/help-hebrew-punctuation-en.html"}</script>
+<link rel="stylesheet" href="assets/site/legal.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
@@ -52,15 +58,17 @@ kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; bac
 <div class="wrap">
   <p class="crumbs"><a href="en.html">Movie Doctor</a> / <a href="help-en.html">Guides</a></p>
   <h1>Hebrew subtitles with punctuation in the wrong place</h1>
-  <p class="meta">Updated: 25 November 2026</p>
+  <p class="meta">Updated: 31 December 2026</p>
 <p>The line shows its full stop or question mark on the wrong side. On the TV it looks one way, on the phone another, and on the PC a third.</p>
 <h2>Why it happens</h2>
 <p>Hebrew runs right to left, but punctuation marks are neutral: they belong to no direction, and the player decides where they go. Older subtitle tools used a trick: they physically moved the full stop to the start of the line in the file, so that one particular player would show it at the end. Every other player shows it reversed.</p>
 <h2>How to fix it</h2>
 <ol>
 <li>Open the subtitle file in the free Subtitle Edit.</li>
-<li>Choose Tools, then Fix common errors.</li>
-<li>Tick the right-to-left (RTL) options and check in the preview that punctuation is back at the end of each line.</li>
+<li>In the Edit menu turn on Right-to-left mode. Without it, lines that are right also look reversed on screen.</li>
+<li>Select only the lines that still look reversed. If all of them do, <bdi dir="ltr"><kbd>Ctrl</kbd>+<kbd>A</kbd></bdi> selects everything.</li>
+<li>In the Edit menu choose Reverse RTL start/end. The punctuation goes back to the end of the line. Do not run it on lines that are already right, because it would reverse those.</li>
+<li>With the same lines selected, in the same menu, choose Fix RTL via Unicode control chars. It adds an invisible direction mark to the lines.</li>
 <li>Save the file as UTF-8.</li>
 </ol>
 <p>The right way is punctuation at the end of the sentence in the file itself, with an invisible direction mark before each line telling the player it runs right to left. Then it reads right everywhere.</p>

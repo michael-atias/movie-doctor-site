@@ -35,7 +35,13 @@
   --display-weight: 600; --display-tracking: -0.012em;
 }
 .cta { margin: 40px 0 8px; padding: 24px; border-radius: 16px; background: var(--p-surface); }
-.cta h2 { margin-top: 0; }
+.legal .cta h2 { margin-top: 0; }
+/* inside a sentence a link is text; only the list of guides keeps the arrow and the big tap area */
+.legal :is(p, li) > .link { display: inline; }
+.legal :is(p, li) > .link::after { content: none; }
+.legal .related > li > .link { display: inline-flex; }
+.legal .related > li > .link::after { content: "→"; }
+[dir="rtl"] .legal .related > li > .link::after { content: "←"; }
 .cta .btn { margin-top: 8px; }
 .crumbs { font-size: 14px; color: var(--p-muted); margin-bottom: 8px; }
 .crumbs a { color: inherit; }
@@ -43,7 +49,7 @@
 kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: var(--p-surface); border: 1px solid rgb(255 255 255 / .14); }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Guides to subtitle and audio sync","inLanguage":"en"}</script>
-<link rel="stylesheet" href="assets/site/legal.css?v=2">
+<link rel="stylesheet" href="assets/site/legal.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
@@ -52,7 +58,7 @@ kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; bac
 <div class="wrap">
   <h1>Guides to subtitle and audio sync</h1>
   <p>Each guide explains why the problem happens and how to fix it with free tools.</p>
-  <ul class="related"><li><a class="link" href="help-install-en.html">From purchase to a working app</a><br><span class="meta">Step by step, with pictures: payment, the e-mail with your key, downloading the three files, setup, pasting the key and the first start of Movie Doctor Pro.</span></li><li><a class="link" href="help-subtitle-delay-en.html">Subtitles too early or too late: how to fix them</a><br><span class="meta">Subtitles show up before or after the speech? Here is how to fix it in VLC while watching, and how to save a corrected subtitle file for good.</span></li><li><a class="link" href="help-subtitles-drift-en.html">Subtitles that drift out of sync halfway through</a><br><span class="meta">On time at the start, late by the middle? The two causes (frame rate, cut or added scenes) and how to fix each one.</span></li><li><a class="link" href="help-audio-sync-en.html">Audio out of sync with the lips</a><br><span class="meta">Sound ahead of or behind the mouth? Why it happens (especially with phone videos), how to fix it in VLC, and how to save a fixed file.</span></li><li><a class="link" href="help-hebrew-punctuation-en.html">Hebrew subtitles with punctuation in the wrong place</a><br><span class="meta">Full stops at the start of Hebrew subtitle lines instead of the end? Why it happens and how to fix the file so it reads right in every player.</span></li><li><a class="link" href="help-sync-srt-en.html">How to sync an SRT file to a video</a><br><span class="meta">A plain guide to syncing an SRT subtitle file with your video: how the file works, how to find the offset, and how to save a file that plays right in every player.</span></li></ul>
+  <ul class="related"><li><a class="link" href="help-install-en.html">From purchase to a working app</a><br><span class="meta">Step by step, with pictures: payment, the e-mail with your key, downloading the three files, setup, pasting the key and the first start of Movie Doctor Pro.</span></li><li><a class="link" href="help-subtitle-delay-en.html">Subtitles too early or too late: how to fix them</a><br><span class="meta">Subtitles show up before or after the speech? Here is how to fix it in VLC while watching, and how to save a corrected subtitle file for good.</span></li><li><a class="link" href="help-subtitles-drift-en.html">Subtitles that drift out of sync halfway through</a><br><span class="meta">On time at the start, off by the middle? A short check tells you if it is the frame rate or a cut scene, and how to fix each one for free.</span></li><li><a class="link" href="help-audio-sync-en.html">Audio out of sync with the lips</a><br><span class="meta">Sound ahead of or behind the mouth? Why it happens (especially with phone videos), how to fix it in VLC, and how to save a fixed file.</span></li><li><a class="link" href="help-hebrew-punctuation-en.html">Hebrew subtitles with punctuation in the wrong place</a><br><span class="meta">Full stops at the start of Hebrew subtitle lines instead of the end? Why it happens and how to fix the file so it reads right in every player.</span></li><li><a class="link" href="help-sync-srt-en.html">How to sync an SRT file to a video</a><br><span class="meta">An SRT file that does not match your video? Measure the gap, fix it for free using two sentences, save it properly and check that it really works.</span></li></ul>
 
 </div>
 </main>

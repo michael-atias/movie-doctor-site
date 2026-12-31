@@ -45,3 +45,44 @@
 .legal ol:not(.dl) { list-style: decimal; }
 .legal ul:not(.related) { list-style: disc; }
 .legal .box { margin: var(--s-5) 0; }
+
+/* the sync guides: two gap charts and the tables of measured numbers */
+.legal .gaps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); margin: var(--s-5) 0 var(--s-3); }
+.legal .gap { padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.legal .gap__t { margin: 0 0 var(--s-3); font-size: 16px; font-weight: 500; line-height: 1.4; }
+.legal .gap svg { display: block; width: 100%; height: auto; overflow: visible; }
+.legal .gap text { font: 12px var(--font-text); fill: var(--muted); }
+.legal .gap path { fill: none; }
+.legal .gap .grid { stroke: rgb(255 255 255 / .075); }
+.legal .gap .speech { stroke: var(--wave); stroke-width: 2; }
+.legal .gap .subs { stroke: var(--sub); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.legal .gapkey { display: flex; gap: var(--s-5); margin: 0 0 var(--s-5); color: var(--muted); font-size: var(--t-small); }
+.legal .gapkey span { display: inline-flex; align-items: center; gap: var(--s-2); }
+.legal .gapkey i { width: 18px; height: 3px; border-radius: 2px; background: var(--sub); }
+.legal .gapkey .k-speech { background: var(--wave); }
+.legal table.run { width: 100%; border-collapse: collapse; margin: var(--s-5) 0; font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.legal .run th, .legal .run td { padding: 11px 12px; text-align: start; font-weight: 400; border-bottom: 1px solid var(--line); vertical-align: top; }
+.legal .run thead th { color: var(--muted); font-size: var(--t-small); }
+.legal .run .ok { color: var(--wave); }
+.legal .run.rate td:last-child { white-space: nowrap; }
+.legal h2[id] { scroll-margin-top: calc(var(--nav) + var(--s-5)); }
+@media (max-width: 639px) {
+  .legal .gaps { grid-template-columns: 1fr; }
+  .legal .run th, .legal .run td { padding: 10px 6px; font-size: 15px; }
+  .legal .run.rate td:last-child { white-space: normal; }
+}
+
+/* reading rhythm: the system zeroes margins, so paragraphs and lists need their own air */
+.legal :is(p, ul, ol, pre) + :is(p, ul, ol, pre) { margin-top: var(--s-3); }
+.legal h1 + .meta + p { margin-top: var(--s-5); }
+/* the arrow points the way the page reads */
+[dir="rtl"] .link::after { content: "\2190"; }
+.lang-en .link::after { content: "\2192"; }
+/* file contents: never wider than a small phone */
+.legal pre { max-width: 100%; overflow-x: auto; font: 14px/1.7 var(--font-mono, monospace); }
+.legal pre [dir="rtl"] { font-family: var(--font-text); }
+.legal .ba { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-1, 4px) var(--s-4); margin: var(--s-4) 0; align-items: baseline; }
+.legal .ba dt { color: var(--muted); font-size: var(--t-small); }
+.legal .ba dd { margin: 0; font: 14px/1.7 var(--font-mono, monospace); text-align: left; }
+[dir="rtl"] .legal .ba dd { justify-self: start; }
+@media (max-width: 400px) { .legal pre, .legal .ba dd { font-size: 13px; } .legal .ba { grid-template-columns: 1fr; } }

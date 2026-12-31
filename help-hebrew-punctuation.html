@@ -36,15 +36,21 @@
   --display-weight: 600; --display-tracking: -0.012em;
 }
 .cta { margin: 40px 0 8px; padding: 24px; border-radius: 16px; background: var(--p-surface); }
-.cta h2 { margin-top: 0; }
+.legal .cta h2 { margin-top: 0; }
+/* inside a sentence a link is text; only the list of guides keeps the arrow and the big tap area */
+.legal :is(p, li) > .link { display: inline; }
+.legal :is(p, li) > .link::after { content: none; }
+.legal .related > li > .link { display: inline-flex; }
+.legal .related > li > .link::after { content: "→"; }
+[dir="rtl"] .legal .related > li > .link::after { content: "←"; }
 .cta .btn { margin-top: 8px; }
 .crumbs { font-size: 14px; color: var(--p-muted); margin-bottom: 8px; }
 .crumbs a { color: inherit; }
 .related li { margin: 6px 0; }
 kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: var(--p-surface); border: 1px solid rgb(255 255 255 / .14); }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"נקודות ופסיקים הפוכים בכתוביות בעברית","inLanguage":"he","dateModified":"2026-11-25","author":{"@type":"Organization","name":"Movie Doctor"},"publisher":{"@type":"Organization","name":"Movie Doctor"},"mainEntityOfPage":"https://moviedoctor.michael-atias.co.il/help-hebrew-punctuation.html"}</script>
-<link rel="stylesheet" href="assets/site/legal.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"נקודות ופסיקים הפוכים בכתוביות בעברית","inLanguage":"he","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Movie Doctor"},"publisher":{"@type":"Organization","name":"Movie Doctor"},"mainEntityOfPage":"https://moviedoctor.michael-atias.co.il/help-hebrew-punctuation.html"}</script>
+<link rel="stylesheet" href="assets/site/legal.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#top">דילוג לתוכן</a>
@@ -53,15 +59,17 @@ kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; bac
 <div class="wrap">
   <p class="crumbs"><a href="index.html">Movie Doctor</a> / <a href="help.html">מדריכים</a></p>
   <h1>נקודות ופסיקים הפוכים בכתוביות בעברית</h1>
-  <p class="meta">עודכן: 25 בנובמבר 2026</p>
+  <p class="meta">עודכן: 31 בדצמבר 2026</p>
 <p>הכתובית נראית כמו ".שלום, מה שלומך" או "?באמת", עם הנקודה או סימן השאלה בצד הלא נכון. בטלוויזיה זה נראה דבר אחד, בטלפון דבר אחר, ובמחשב משהו שלישי.</p>
 <h2>למה זה קורה</h2>
 <p>עברית נכתבת מימין לשמאל, אבל סימני פיסוק הם "ניטרליים": הם לא שייכים לכיוון מסוים, והנגן מחליט לאן לשים אותם. תוכנות כתוביות ישנות פתרו את זה בטריק: הן הזיזו את הנקודה פיזית לתחילת השורה בקובץ, כדי שבנגן מסוים היא תיראה בסוף. בכל נגן אחר זה נראה הפוך.</p>
 <h2>איך מתקנים</h2>
 <ol>
 <li>פותחים את קובץ הכתוביות ב-Subtitle Edit, התוכנה החינמית.</li>
-<li>בתפריט Tools בוחרים Fix common errors.</li>
-<li>מסמנים את האפשרויות שקשורות לימין-לשמאל (RTL), ובודקים בתצוגה המקדימה שהפיסוק חזר לסוף השורה.</li>
+<li>בתפריט <bdi>Edit</bdi> מפעילים <bdi>Right-to-left mode</bdi>. בלי זה גם שורות תקינות נראות הפוכות על המסך.</li>
+<li>מסמנים רק את השורות שעדיין נראות הפוכות. אם כולן כאלה, <bdi dir="ltr"><kbd>Ctrl</kbd>+<kbd>A</kbd></bdi> מסמן הכול.</li>
+<li>בתפריט <bdi>Edit</bdi> בוחרים <bdi>Reverse RTL start/end</bdi>. הפיסוק חוזר לסוף השורה. לא מפעילים את זה על שורות תקינות, כי שם זה יהפוך אותן.</li>
+<li>עם אותן שורות מסומנות, באותו תפריט, בוחרים <bdi>Fix RTL via Unicode control chars</bdi>. זה מוסיף לשורות סימן כיוון בלתי נראה.</li>
 <li>שומרים את הקובץ בקידוד UTF-8.</li>
 </ol>
 <p>הדרך הנכונה היא שהפיסוק יהיה בסוף המשפט בקובץ עצמו, ושלפני כל שורה יופיע סימן כיוון בלתי נראה שאומר לנגן "השורה הזו מימין לשמאל". כך היא נקראת נכון בכל מקום.</p>

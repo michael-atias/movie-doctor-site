@@ -8,14 +8,14 @@
 <script src="assets/site/rest.js?v=2"></script>
 <meta name="author" content="Michael Atias">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Subtitles drift out of sync halfway through: why and how to fix | Movie Doctor</title>
-<meta name="description" content="On time at the start, late by the middle? The two causes (frame rate, cut or added scenes) and how to fix each one.">
+<title>Subtitles drift out of sync: find the cause and fix it | Movie Doctor</title>
+<meta name="description" content="On time at the start, off by the middle? A short check tells you if it is the frame rate or a cut scene, and how to fix each one for free.">
 <link rel="canonical" href="https://moviedoctor.michael-atias.co.il/help-subtitles-drift-en.html">
 <link rel="alternate" hreflang="he" href="https://moviedoctor.michael-atias.co.il/help-subtitles-drift.html">
 <link rel="alternate" hreflang="en" href="https://moviedoctor.michael-atias.co.il/help-subtitles-drift-en.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Subtitles drift out of sync halfway through: why and how to fix | Movie Doctor">
-<meta property="og:description" content="On time at the start, late by the middle? The two causes (frame rate, cut or added scenes) and how to fix each one.">
+<meta property="og:title" content="Subtitles drift out of sync: find the cause and fix it | Movie Doctor">
+<meta property="og:description" content="On time at the start, off by the middle? A short check tells you if it is the frame rate or a cut scene, and how to fix each one for free.">
 <meta property="og:url" content="https://moviedoctor.michael-atias.co.il/help-subtitles-drift-en.html">
 <meta property="og:image" content="https://moviedoctor.michael-atias.co.il/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -35,15 +35,21 @@
   --display-weight: 600; --display-tracking: -0.012em;
 }
 .cta { margin: 40px 0 8px; padding: 24px; border-radius: 16px; background: var(--p-surface); }
-.cta h2 { margin-top: 0; }
+.legal .cta h2 { margin-top: 0; }
+/* inside a sentence a link is text; only the list of guides keeps the arrow and the big tap area */
+.legal :is(p, li) > .link { display: inline; }
+.legal :is(p, li) > .link::after { content: none; }
+.legal .related > li > .link { display: inline-flex; }
+.legal .related > li > .link::after { content: "→"; }
+[dir="rtl"] .legal .related > li > .link::after { content: "←"; }
 .cta .btn { margin-top: 8px; }
 .crumbs { font-size: 14px; color: var(--p-muted); margin-bottom: 8px; }
 .crumbs a { color: inherit; }
 .related li { margin: 6px 0; }
 kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: var(--p-surface); border: 1px solid rgb(255 255 255 / .14); }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Subtitles that drift out of sync halfway through","inLanguage":"en","dateModified":"2026-11-25","author":{"@type":"Organization","name":"Movie Doctor"},"publisher":{"@type":"Organization","name":"Movie Doctor"},"mainEntityOfPage":"https://moviedoctor.michael-atias.co.il/help-subtitles-drift-en.html"}</script>
-<link rel="stylesheet" href="assets/site/legal.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Subtitles that drift out of sync halfway through","inLanguage":"en","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Movie Doctor"},"publisher":{"@type":"Organization","name":"Movie Doctor"},"mainEntityOfPage":"https://moviedoctor.michael-atias.co.il/help-subtitles-drift-en.html"}</script>
+<link rel="stylesheet" href="assets/site/legal.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
@@ -52,17 +58,62 @@ kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; bac
 <div class="wrap">
   <p class="crumbs"><a href="en.html">Movie Doctor</a> / <a href="help-en.html">Guides</a></p>
   <h1>Subtitles that drift out of sync halfway through</h1>
-  <p class="meta">Updated: 25 November 2026</p>
-<p>The first minutes are perfect. Then, somewhere in the middle, the subtitles start running early or late, and the gap only grows. Shifting every line by one amount will not help here, because the offset is not constant.</p>
-<h2>The two main causes</h2>
-<h3>1. A different frame rate</h3>
-<p>If the subtitles were timed for a 25 fps video and yours runs at 23.976 fps (or the other way round), the gap grows slowly and evenly through the whole video. After an hour it can reach minutes.</p>
-<p><strong>How to tell:</strong> the gap grows gradually, with no jumps.<br><strong>How to fix:</strong> in Subtitle Edit, choose Synchronization, then Change frame rate, convert from the old rate to the new one, and save.</p>
-<h3>2. A scene added or cut</h3>
-<p>If your version has a scene the subtitle version did not, everything is on time until that scene, and from there everything is off by the same amount.</p>
-<p><strong>How to tell:</strong> the gap jumps at one point and stays fixed after it, sometimes at more than one point.<br><strong>How to fix:</strong> Subtitle Edit has Point sync: mark a few lines at the right time across the video and it works out the rest. It works, but it is slow, because you find every point by hand.</p>
-<h2>Why it is hard by hand</h2>
-<p>You first have to find out which of the two happened, where, and by how much. In a two-hour video that can mean half an hour of skipping back and forth. If both causes are mixed, it gets harder still.</p>
+  <p class="meta">Updated: 31 December 2026</p>
+<p>The first minutes are on time, and later the subtitles run early or late. Shifting the whole file once will not help: it fixes the end and breaks the start. First find out which of two problems you have. After that the fix is short.</p>
+<h2>Which problem do I have? A short check</h2>
+<ol class="steps">
+<li>Open the subtitle file and the video in <a class="link" href="https://github.com/SubtitleEdit/subtitleedit/releases/latest" rel="noopener"><bdi>Subtitle Edit</bdi></a>, which is free. If it asks to download mpv, agree: that is the player it uses to show the video.</li>
+<li>Pick three clear sentences: one near the start, one in the middle, one near the end.</li>
+<li>Pause when the sentence starts being spoken, and compare the player's time with the time written beside that line in the list. Spoken at 24:10 but listed at 23:10? The subtitle is 60 seconds early.</li>
+<li>Compare the three gaps.</li>
+</ol>
+<div class="gaps"><div class="gap"><p class="gap__t">The gap grows slowly</p><svg viewBox="0 0 344 176" role="img" aria-label="Chart: the gap between subtitles and speech grows in a straight line, from zero to 24 seconds after ten minutes" direction="ltr"><path class="grid" d="M34 150H334"/><text x="28" y="154" text-anchor="end">0</text><path class="grid" d="M34 102H334"/><text x="28" y="106" text-anchor="end">10</text><path class="grid" d="M34 54H334"/><text x="28" y="58" text-anchor="end">20</text><path class="speech" d="M34 150H334"/><path class="subs" d="M34 150L334 34"/><text x="34" y="170" text-anchor="middle">0</text><text x="183" y="170" text-anchor="middle">5</text><text x="331" y="170" text-anchor="middle">10</text><text x="34" y="14">sec</text><text x="257" y="170" text-anchor="middle">min</text></svg></div><div class="gap"><p class="gap__t">The gap jumps once</p><svg viewBox="0 0 344 176" role="img" aria-label="Chart: no gap until minute 5, then a jump to 25 seconds that stays the same to the end" direction="ltr"><path class="grid" d="M34 150H334"/><text x="28" y="154" text-anchor="end">0</text><path class="grid" d="M34 102H334"/><text x="28" y="106" text-anchor="end">10</text><path class="grid" d="M34 54H334"/><text x="28" y="58" text-anchor="end">20</text><path class="speech" d="M34 150H334"/><path class="subs" d="M34 150H183V30H334"/><text x="34" y="170" text-anchor="middle">0</text><text x="183" y="170" text-anchor="middle">5</text><text x="331" y="170" text-anchor="middle">10</text><text x="34" y="14">sec</text><text x="257" y="170" text-anchor="middle">min</text></svg></div></div>
+<p class="gapkey"><span><i class="k-subs"></i>subtitles</span><span><i class="k-speech"></i>speech</span></p>
+<ul>
+<li><strong>The gap grows at a steady pace</strong> (say 2, 60 and 120 seconds): the subtitles were made for a version that runs at a different speed. Go to <a class="link" href="#rate">fix A</a>.</li>
+<li><strong>The gap jumps and stays</strong> (say 0, 25 and 25 seconds): your version has a scene that was added or cut. Go to <a class="link" href="#jump">fix B</a>.</li>
+<li><strong>The gap is the same everywhere:</strong> that is the easy case. See <a class="link" href="help-subtitle-delay-en.html">subtitles too early or too late</a>.</li>
+</ul>
+<h2 id="rate">Fix A: the gap grows slowly (frame rate)</h2>
+<p>Films usually run at 24 or 23.976 frames per second, and in Europe many TV and DVD versions were sped up to 25. Subtitles made for the faster version run further and further ahead on the slower one. An SRT file does not say which rate it was made for, but the gap gives it away:</p>
+<table class="run rate"><thead><tr><th scope="col">What you see</th><th scope="col">Convert</th></tr></thead><tbody>
+<tr><td>Subtitles are early, by about 2.5 more seconds every minute</td><td>From 25 to 23.976 (or 24)</td></tr>
+<tr><td>Subtitles are late, by about 2.5 more seconds every minute</td><td>From 23.976 (or 24) to 25</td></tr>
+<tr><td>A very small gap: about 3.6 seconds after a full hour</td><td>Between 24 and 23.976</td></tr>
+</tbody></table>
+<p>The easy way, without knowing the rates: <a class="link" href="help-sync-srt-en.html#steps">sync by two sentences</a>. The exact way, when you know the rates, is to convert in Subtitle Edit:</p>
+<ol class="steps">
+<li>Open the subtitle file and save a copy under another name, to be safe.</li>
+<li>In the Synchronization menu choose Change frame rate.</li>
+<li>In From frame rate pick the rate the subtitles were made for, and in To frame rate the rate of your video. VLC shows the video's rate when you press <bdi dir="ltr"><kbd>Ctrl</kbd>+<kbd>J</kbd></bdi>.</li>
+<li>Save, and check the same three sentences again. If a gap is left and it is the same at all three, shift the whole file once.</li>
+<li>Did the gap double instead of disappearing? The conversion went the wrong way. Undo it and swap the two rates.</li>
+</ol>
+<p>Subtitle Edit 5.5 also has an automatic way. With the video open in it, in the Video menu, under More, choose Sync subtitle to audio. It compares the subtitles with the sound and finds one offset and one rate conversion. It is not made for jumps partway through.</p>
+<h2 id="jump">Fix B: the gap jumps (a scene added or cut)</h2>
+<p>Everything is on time up to one point, and from there everything is off by the same amount. You get this with a director's cut, a shortened TV version, or adverts that were cut out. Do not convert the frame rate here: it would also move the lines that are already right.</p>
+<ol class="steps">
+<li>In Subtitle Edit open the subtitles and the video, and find the <strong>first line</strong> that is no longer on time.</li>
+<li>Are there lines there that nobody says? They belong to a scene your version does not have. Delete them, and go on from the next line that is spoken.</li>
+<li>Measure how late or early it is, and select it.</li>
+<li>In the Synchronization menu choose Adjust all times, enter the gap, and pick Adjust selected lines and forward. In version 4 it is called Selected and subsequent lines.</li>
+<li>Subtitles late? Click Show earlier. Early? Click Show later.</li>
+<li>Keep checking to the end. If there is another jump, repeat the steps from there. Always work from the start towards the end.</li>
+</ol>
+<h2>We tried it on a real film</h2>
+<p>We took Tears of Steel, a short film under an open licence, with its 84 lines of Hebrew subtitles, and put their times out in two ways: once by converting them to 25 frames per second instead of 24, and once as if they had been made for a longer version, with a 25-second scene at minute 5 that this film does not have. We gave both files to Movie Doctor without telling it what we had changed. These are the gaps we measured against the original times:</p>
+<table class="run"><thead><tr><th scope=col>Film time</th><th scope=col>Other speed</th><th scope=col>Missing scene</th><th scope=col>After the fix</th></tr></thead><tbody><tr><th scope="row">1:05</th><td>2.6 s</td><td>0 s</td><td class="ok">0.07 s</td></tr><tr><th scope="row">3:11</th><td>7.6 s</td><td>0 s</td><td class="ok">0.07 s</td></tr><tr><th scope="row">4:52</th><td>11.7 s</td><td>0 s</td><td class="ok">0.07 s</td></tr><tr><th scope="row">6:59</th><td>16.8 s</td><td>25 s</td><td class="ok">0.07 s</td></tr><tr><th scope="row">9:19</th><td>22.4 s</td><td>25 s</td><td class="ok">0.07 s</td></tr><tr><th scope="row">10:05</th><td>24.2 s</td><td>25 s</td><td class="ok">0.07 s</td></tr></tbody></table>
+<p>In the first case it recognised a gap that grows, and estimated that it reaches about 30 seconds by the end of the film:</p>
+<img class="shot shot--narrow" src="assets/guide/drift-en.webp" width="992" height="266" loading="lazy" alt="Movie Doctor window: subtitles slowly drift away from the dialogue, made for a version with a different speed, 30.7 seconds at the end">
+<p>In the second it found the jump, where it is and how big. 5:27 is the time written in the altered file; in the film that line is spoken at 5:02:</p>
+<img class="shot shot--narrow" src="assets/guide/jump-en.webp" width="992" height="350" loading="lazy" alt="Movie Doctor window: subtitles go out of sync partway through the movie, fine until 5:27 and 24.9 seconds late from there">
+<p>After the fix all 84 lines, in both cases, were less than a tenth of a second from the original. The app also warned that in one part of the film hardly any words can be heard, and that it is worth checking by eye. This is a test on one film, not a promise for every film: the more clear speech there is, the safer the measurement.</p>
+<h2>Common questions</h2>
+<h3>Can I fix it while watching, in VLC?</h3>
+<p>Not really. The <kbd>G</kbd> and <kbd>H</kbd> keys move all the subtitles together, so the gap comes back after a few minutes. VLC also has a subtitle speed setting, but it does not change the file, so it will not help on a TV or a phone.</p>
+<h3>The gap both grows and jumps. What comes first?</h3>
+<p>Convert the frame rate first, then deal with the jumps from start to end. If the gap changes with no pattern at all, the subtitles were probably made for a completely different version, and it is better to find a file that matches yours.</p>
+<p class="meta">Tears of Steel: (CC) Blender Foundation, mango.blender.org, licensed CC BY 3.0. The subtitle times were changed for this test.</p>
   <div class="cta"><h2>Want it done for you?</h2><p>Movie Doctor listens to the speech in your video, finds exactly where the subtitles or the sound slip, and saves a fixed copy, even when the offset changes halfway through. A Windows app that works offline, $39 once.</p><a class="btn btn--primary" href="en.html#fixes">See what Movie Doctor fixes</a></div>
   <h2>More guides</h2>
   <ul class="related"><li><a class="link" href="help-install-en.html">From purchase to a working app</a></li><li><a class="link" href="help-subtitle-delay-en.html">Subtitles too early or too late: how to fix them</a></li><li><a class="link" href="help-audio-sync-en.html">Audio out of sync with the lips</a></li><li><a class="link" href="help-hebrew-punctuation-en.html">Hebrew subtitles with punctuation in the wrong place</a></li><li><a class="link" href="help-sync-srt-en.html">How to sync an SRT file to a video</a></li></ul>

@@ -8,14 +8,14 @@
 <script src="assets/site/rest.js?v=2"></script>
 <meta name="author" content="Michael Atias">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How to sync an SRT subtitle file to a video | Movie Doctor</title>
-<meta name="description" content="A plain guide to syncing an SRT subtitle file with your video: how the file works, how to find the offset, and how to save a file that plays right in every player.">
+<title>How to sync an SRT file to a video, step by step | Movie Doctor</title>
+<meta name="description" content="An SRT file that does not match your video? Measure the gap, fix it for free using two sentences, save it properly and check that it really works.">
 <link rel="canonical" href="https://moviedoctor.michael-atias.co.il/help-sync-srt-en.html">
 <link rel="alternate" hreflang="he" href="https://moviedoctor.michael-atias.co.il/help-sync-srt.html">
 <link rel="alternate" hreflang="en" href="https://moviedoctor.michael-atias.co.il/help-sync-srt-en.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="How to sync an SRT subtitle file to a video | Movie Doctor">
-<meta property="og:description" content="A plain guide to syncing an SRT subtitle file with your video: how the file works, how to find the offset, and how to save a file that plays right in every player.">
+<meta property="og:title" content="How to sync an SRT file to a video, step by step | Movie Doctor">
+<meta property="og:description" content="An SRT file that does not match your video? Measure the gap, fix it for free using two sentences, save it properly and check that it really works.">
 <meta property="og:url" content="https://moviedoctor.michael-atias.co.il/help-sync-srt-en.html">
 <meta property="og:image" content="https://moviedoctor.michael-atias.co.il/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -35,15 +35,21 @@
   --display-weight: 600; --display-tracking: -0.012em;
 }
 .cta { margin: 40px 0 8px; padding: 24px; border-radius: 16px; background: var(--p-surface); }
-.cta h2 { margin-top: 0; }
+.legal .cta h2 { margin-top: 0; }
+/* inside a sentence a link is text; only the list of guides keeps the arrow and the big tap area */
+.legal :is(p, li) > .link { display: inline; }
+.legal :is(p, li) > .link::after { content: none; }
+.legal .related > li > .link { display: inline-flex; }
+.legal .related > li > .link::after { content: "→"; }
+[dir="rtl"] .legal .related > li > .link::after { content: "←"; }
 .cta .btn { margin-top: 8px; }
 .crumbs { font-size: 14px; color: var(--p-muted); margin-bottom: 8px; }
 .crumbs a { color: inherit; }
 .related li { margin: 6px 0; }
 kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: var(--p-surface); border: 1px solid rgb(255 255 255 / .14); }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to sync an SRT file to a video","inLanguage":"en","dateModified":"2026-11-25","author":{"@type":"Organization","name":"Movie Doctor"},"publisher":{"@type":"Organization","name":"Movie Doctor"},"mainEntityOfPage":"https://moviedoctor.michael-atias.co.il/help-sync-srt-en.html"}</script>
-<link rel="stylesheet" href="assets/site/legal.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to sync an SRT file to a video","inLanguage":"en","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Movie Doctor"},"publisher":{"@type":"Organization","name":"Movie Doctor"},"mainEntityOfPage":"https://moviedoctor.michael-atias.co.il/help-sync-srt-en.html"}</script>
+<link rel="stylesheet" href="assets/site/legal.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
@@ -52,24 +58,40 @@ kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; bac
 <div class="wrap">
   <p class="crumbs"><a href="en.html">Movie Doctor</a> / <a href="help-en.html">Guides</a></p>
   <h1>How to sync an SRT file to a video</h1>
-  <p class="meta">Updated: 25 November 2026</p>
-<p>You have a video and an SRT subtitle file, and they do not line up. Before fixing it, it helps to see how the file works, because that explains why each fix works.</p>
-<h2>How an SRT file works</h2>
+  <p class="meta">Updated: 31 December 2026</p>
+<p>You have a video and an SRT subtitle file, and they do not line up. The simplest way: pick two sentences, one near the start and one near the end, tell the software when each is really spoken, and it fits everything in between. It is free, and it works both when the gap is fixed and when it grows slowly.</p>
+<h2>First: is it the right file?</h2>
+<p>Open the video and look for the first and last sentences in the file. If both are spoken in the video, you can sync it. If only one part does not match, a scene was added or cut there, <a class="link" href="help-subtitles-drift-en.html#jump">and that can be fixed too</a>. If there are mismatches all the way through, the file was made for another version, and it is better to look for one whose name matches your video.</p>
+<h2 id="steps">Syncing it: two sentences are enough</h2>
+<ol class="steps">
+<li>Get <a class="link" href="https://github.com/SubtitleEdit/subtitleedit/releases/latest" rel="noopener"><bdi>Subtitle Edit</bdi></a>, which is free, and open the SRT file and the video in it. If it asks to download mpv, agree: that is the player it uses to show the video.</li>
+<li>Save a copy of the original file.</li>
+<li>In the Synchronization menu choose Visual sync. A window opens with two sides: Start scene and End scene.</li>
+<li>On each side pick a line that is easy to recognise, and move the video to the exact moment it starts being spoken.</li>
+<li>Click Sync, check, and confirm with OK.</li>
+<li>Check one sentence in the <strong>middle</strong> of the video. This is the check that matters: if it is on time too, you are done.</li>
+</ol>
+<p>The middle is off although the start and end are right? A scene was probably added or cut. Go to <a class="link" href="help-subtitles-drift-en.html#jump">fixing a gap that jumps</a>.</p>
+<h2>What happens inside the file</h2>
 <p>It is a plain text file. Each subtitle is a number, a line of times, and the text:</p>
 <pre dir="ltr">12
-00:01:04,250 --> 00:01:06,900
+00:01:04,250 --&gt; 00:01:06,900
 So how did the channel start?</pre>
-<p>The times are hours:minutes:seconds,milliseconds. The player shows the line at exactly those times and knows nothing about what is said in the video. So if the times are wrong, the player cannot fix them by itself.</p>
-<h2>Step 1: find out which problem you have</h2>
+<p>The times are hours:minutes:seconds,milliseconds. The player shows the line at exactly those times and knows nothing about what is said. Syncing an SRT file means changing those numbers, and nothing else.</p>
+<p>Say the first sentence is spoken at 0:10 but the file says 0:12, and the last is spoken at 60:10 and the file says 60:12. The gap is the same, 2 seconds, so every line moves 2 seconds back:</p>
+<dl class="ba"><dt>Before</dt><dd>00:01:04,250 --&gt; 00:01:06,900</dd><dt>After</dt><dd>00:01:02,250 --&gt; 00:01:04,900</dd></dl>
+<p>If the gap at the end is bigger than at the start, syncing by two sentences also stretches or squeezes the times by a fixed ratio. That is why it fixes a different frame rate too, without you having to know which one it is.</p>
+<h2>Save it properly</h2>
 <ul>
-<li>The same offset from start to end: <a class="link" href="help-subtitle-delay-en.html">subtitles too early or too late</a>.</li>
-<li>The offset grows or jumps along the way: <a class="link" href="help-subtitles-drift-en.html">subtitles that drift</a>.</li>
+<li><strong>Name:</strong> the same name as the video, in the same folder, for example lesson-3.mp4 and lesson-3.srt. Most players then load the subtitles by themselves.</li>
+<li><strong>Encoding:</strong> UTF-8. Without it, languages such as Hebrew can turn into gibberish on a phone or a TV.</li>
+<li><strong>Punctuation:</strong> full stops jumped to the wrong side in Hebrew? See <a class="link" href="help-hebrew-punctuation-en.html">reversed punctuation</a>.</li>
+<li><strong>One file for the TV:</strong> in the free MKVToolNix, drag in the video and the SRT and click Start multiplexing. You get one MKV file with the subtitles inside, without re-encoding the picture.</li>
 </ul>
-<p>To tell, check three points: near the start, the middle and near the end. If the gap is the same at all three, it is a fixed offset.</p>
-<h2>Step 2: fix and save</h2>
-<p>Open the SRT in the free Subtitle Edit, fix it for your kind of problem, and save. Give it the same name as the video (for example lesson-3.mp4 and lesson-3.srt) in the same folder, so most players load it by themselves.</p>
-<h2>Tip: subtitles inside the file</h2>
-<p>If you want the subtitles to work on a TV without a separate file, you can put them inside the video file (MKV or MP4) without re-encoding the picture. Then there is one file that simply plays.</p>
+<h2>What it looks like when the software measures it</h2>
+<p>Movie Doctor does the same thing without picking sentences: it listens to the speech, compares it with the subtitles and shows what it found before it fixes anything. Here it checked a short sample interview whose subtitles were moved early on purpose:</p>
+<img class="shot" src="assets/app/app-2-found-en.webp" width="1600" height="979" loading="lazy" alt="Movie Doctor window: subtitles appear 2.5 seconds too early through the whole movie, and a Fix button">
+<p>The original file stays as it is, and the fixed copy is saved next to it. On a very short video, or when there is hardly any speech, it will say that it cannot tell, and then the manual way above is the right one.</p>
   <div class="cta"><h2>Want it done for you?</h2><p>Movie Doctor listens to the speech in your video, finds exactly where the subtitles or the sound slip, and saves a fixed copy, even when the offset changes halfway through. A Windows app that works offline, $39 once.</p><a class="btn btn--primary" href="en.html#fixes">See what Movie Doctor fixes</a></div>
   <h2>More guides</h2>
   <ul class="related"><li><a class="link" href="help-install-en.html">From purchase to a working app</a></li><li><a class="link" href="help-subtitle-delay-en.html">Subtitles too early or too late: how to fix them</a></li><li><a class="link" href="help-subtitles-drift-en.html">Subtitles that drift out of sync halfway through</a></li><li><a class="link" href="help-audio-sync-en.html">Audio out of sync with the lips</a></li><li><a class="link" href="help-hebrew-punctuation-en.html">Hebrew subtitles with punctuation in the wrong place</a></li></ul>

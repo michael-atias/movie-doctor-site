@@ -36,7 +36,13 @@
   --display-weight: 600; --display-tracking: -0.012em;
 }
 .cta { margin: 40px 0 8px; padding: 24px; border-radius: 16px; background: var(--p-surface); }
-.cta h2 { margin-top: 0; }
+.legal .cta h2 { margin-top: 0; }
+/* inside a sentence a link is text; only the list of guides keeps the arrow and the big tap area */
+.legal :is(p, li) > .link { display: inline; }
+.legal :is(p, li) > .link::after { content: none; }
+.legal .related > li > .link { display: inline-flex; }
+.legal .related > li > .link::after { content: "→"; }
+[dir="rtl"] .legal .related > li > .link::after { content: "←"; }
 .cta .btn { margin-top: 8px; }
 .crumbs { font-size: 14px; color: var(--p-muted); margin-bottom: 8px; }
 .crumbs a { color: inherit; }
@@ -44,7 +50,7 @@
 kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: var(--p-surface); border: 1px solid rgb(255 255 255 / .14); }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"מדריכים לסנכרון כתוביות וקול","inLanguage":"he"}</script>
-<link rel="stylesheet" href="assets/site/legal.css?v=2">
+<link rel="stylesheet" href="assets/site/legal.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#top">דילוג לתוכן</a>
@@ -53,7 +59,7 @@ kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; bac
 <div class="wrap">
   <h1>מדריכים לסנכרון כתוביות וקול</h1>
   <p>כל מדריך מסביר למה הבעיה קורה ואיך מתקנים אותה בכלים חינמיים.</p>
-  <ul class="related"><li><a class="link" href="help-install.html">מהקנייה ועד תוכנה עובדת</a><br><span class="meta">שלב אחרי שלב, עם תמונות: תשלום, המייל עם המפתח, הורדת שלושת הקבצים, ההתקנה, הדבקת המפתח וההגדרה הראשונה של Movie Doctor Pro.</span></li><li><a class="link" href="help-subtitle-delay.html">כתוביות מקדימות או מאחרות: איך מתקנים</a><br><span class="meta">הכתוביות מופיעות לפני הדיבור או אחריו? כך מתקנים את זה ב-VLC בזמן הצפייה, וכך שומרים קובץ כתוביות מתוקן לתמיד.</span></li><li><a class="link" href="help-subtitles-drift.html">כתוביות שזזות באמצע הסרטון</a><br><span class="meta">בהתחלה הכתוביות בזמן, ובאמצע הן כבר מאחרות? הסבר על הסיבות (קצב פריימים, סצנות שנחתכו) ואיך מתקנים.</span></li><li><a class="link" href="help-audio-sync.html">הקול לא תואם לשפתיים</a><br><span class="meta">הקול מקדים או מאחר לתנועת הפה? למה זה קורה (במיוחד בסרטונים מהטלפון), איך מתקנים ב-VLC, ואיך שומרים קובץ מתוקן.</span></li><li><a class="link" href="help-hebrew-punctuation.html">נקודות ופסיקים הפוכים בכתוביות בעברית</a><br><span class="meta">הנקודה מופיעה בתחילת השורה במקום בסוף? למה זה קורה בכתוביות בעברית ואיך מתקנים את הקובץ כך שייקרא נכון בכל נגן.</span></li><li><a class="link" href="help-sync-srt.html">איך מסנכרנים קובץ SRT לסרטון</a><br><span class="meta">מדריך פשוט לסנכרון קובץ כתוביות SRT לסרטון: איך הקובץ בנוי, איך מוצאים את ההיסט, ואיך שומרים קובץ שעובד בכל נגן.</span></li></ul>
+  <ul class="related"><li><a class="link" href="help-install.html">מהקנייה ועד תוכנה עובדת</a><br><span class="meta">שלב אחרי שלב, עם תמונות: תשלום, המייל עם המפתח, הורדת שלושת הקבצים, ההתקנה, הדבקת המפתח וההגדרה הראשונה של Movie Doctor Pro.</span></li><li><a class="link" href="help-subtitle-delay.html">כתוביות מקדימות או מאחרות: איך מתקנים</a><br><span class="meta">הכתוביות מופיעות לפני הדיבור או אחריו? כך מתקנים את זה ב-VLC בזמן הצפייה, וכך שומרים קובץ כתוביות מתוקן לתמיד.</span></li><li><a class="link" href="help-subtitles-drift.html">כתוביות שזזות באמצע הסרטון</a><br><span class="meta">בהתחלה הכתוביות בזמן ובהמשך הן בורחות? בדיקה קצרה מגלה אם זה קצב פריימים או סצנה שנחתכה, ואיך מתקנים כל אחת בחינם.</span></li><li><a class="link" href="help-audio-sync.html">הקול לא תואם לשפתיים</a><br><span class="meta">הקול מקדים או מאחר לתנועת הפה? למה זה קורה (במיוחד בסרטונים מהטלפון), איך מתקנים ב-VLC, ואיך שומרים קובץ מתוקן.</span></li><li><a class="link" href="help-hebrew-punctuation.html">נקודות ופסיקים הפוכים בכתוביות בעברית</a><br><span class="meta">הנקודה מופיעה בתחילת השורה במקום בסוף? למה זה קורה בכתוביות בעברית ואיך מתקנים את הקובץ כך שייקרא נכון בכל נגן.</span></li><li><a class="link" href="help-sync-srt.html">איך מסנכרנים קובץ SRT לסרטון</a><br><span class="meta">קובץ SRT שלא תואם לסרטון? כך מודדים את הפער, מתקנים בחינם לפי שני משפטים, שומרים בעברית תקינה ובודקים שזה באמת עובד.</span></li></ul>
 
 </div>
 </main>

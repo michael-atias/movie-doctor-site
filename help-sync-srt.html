@@ -8,14 +8,14 @@
 <script src="assets/site/rest.js?v=2"></script>
 <meta name="author" content="מיכאל אטיאס">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>איך מסנכרנים קובץ SRT לסרטון | Movie Doctor</title>
-<meta name="description" content="מדריך פשוט לסנכרון קובץ כתוביות SRT לסרטון: איך הקובץ בנוי, איך מוצאים את ההיסט, ואיך שומרים קובץ שעובד בכל נגן.">
+<title>איך מסנכרנים קובץ SRT לסרטון, צעד אחר צעד | Movie Doctor</title>
+<meta name="description" content="קובץ SRT שלא תואם לסרטון? כך מודדים את הפער, מתקנים בחינם לפי שני משפטים, שומרים בעברית תקינה ובודקים שזה באמת עובד.">
 <link rel="canonical" href="https://moviedoctor.michael-atias.co.il/help-sync-srt.html">
 <link rel="alternate" hreflang="he" href="https://moviedoctor.michael-atias.co.il/help-sync-srt.html">
 <link rel="alternate" hreflang="en" href="https://moviedoctor.michael-atias.co.il/help-sync-srt-en.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="איך מסנכרנים קובץ SRT לסרטון | Movie Doctor">
-<meta property="og:description" content="מדריך פשוט לסנכרון קובץ כתוביות SRT לסרטון: איך הקובץ בנוי, איך מוצאים את ההיסט, ואיך שומרים קובץ שעובד בכל נגן.">
+<meta property="og:title" content="איך מסנכרנים קובץ SRT לסרטון, צעד אחר צעד | Movie Doctor">
+<meta property="og:description" content="קובץ SRT שלא תואם לסרטון? כך מודדים את הפער, מתקנים בחינם לפי שני משפטים, שומרים בעברית תקינה ובודקים שזה באמת עובד.">
 <meta property="og:url" content="https://moviedoctor.michael-atias.co.il/help-sync-srt.html">
 <meta property="og:image" content="https://moviedoctor.michael-atias.co.il/share-he.jpg">
 <meta property="og:image:width" content="1200">
@@ -36,15 +36,21 @@
   --display-weight: 600; --display-tracking: -0.012em;
 }
 .cta { margin: 40px 0 8px; padding: 24px; border-radius: 16px; background: var(--p-surface); }
-.cta h2 { margin-top: 0; }
+.legal .cta h2 { margin-top: 0; }
+/* inside a sentence a link is text; only the list of guides keeps the arrow and the big tap area */
+.legal :is(p, li) > .link { display: inline; }
+.legal :is(p, li) > .link::after { content: none; }
+.legal .related > li > .link { display: inline-flex; }
+.legal .related > li > .link::after { content: "→"; }
+[dir="rtl"] .legal .related > li > .link::after { content: "←"; }
 .cta .btn { margin-top: 8px; }
 .crumbs { font-size: 14px; color: var(--p-muted); margin-bottom: 8px; }
 .crumbs a { color: inherit; }
 .related li { margin: 6px 0; }
 kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: var(--p-surface); border: 1px solid rgb(255 255 255 / .14); }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"איך מסנכרנים קובץ SRT לסרטון","inLanguage":"he","dateModified":"2026-11-25","author":{"@type":"Organization","name":"Movie Doctor"},"publisher":{"@type":"Organization","name":"Movie Doctor"},"mainEntityOfPage":"https://moviedoctor.michael-atias.co.il/help-sync-srt.html"}</script>
-<link rel="stylesheet" href="assets/site/legal.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"איך מסנכרנים קובץ SRT לסרטון","inLanguage":"he","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Movie Doctor"},"publisher":{"@type":"Organization","name":"Movie Doctor"},"mainEntityOfPage":"https://moviedoctor.michael-atias.co.il/help-sync-srt.html"}</script>
+<link rel="stylesheet" href="assets/site/legal.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#top">דילוג לתוכן</a>
@@ -53,24 +59,40 @@ kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; bac
 <div class="wrap">
   <p class="crumbs"><a href="index.html">Movie Doctor</a> / <a href="help.html">מדריכים</a></p>
   <h1>איך מסנכרנים קובץ SRT לסרטון</h1>
-  <p class="meta">עודכן: 25 בנובמבר 2026</p>
-<p>יש לך סרטון וקובץ כתוביות SRT, והם לא מסתדרים. לפני שמתקנים, כדאי להבין רגע איך הקובץ בנוי, כי זה מסביר למה כל שיטת תיקון עובדת.</p>
-<h2>איך קובץ SRT בנוי</h2>
+  <p class="meta">עודכן: 31 בדצמבר 2026</p>
+<p>יש לך סרטון וקובץ כתוביות SRT, והם לא מסתדרים. הדרך הפשוטה ביותר: בוחרים שני משפטים, אחד בהתחלה ואחד בסוף, אומרים לתוכנה מתי כל אחד מהם באמת נאמר, והיא מתאימה את כל השאר. זה עובד בחינם, גם כשהפער קבוע וגם כשהוא גדל לאט.</p>
+<h2>לפני הכול: זה הקובץ הנכון?</h2>
+<p>פותחים את הסרטון ומחפשים את המשפט הראשון והאחרון מהקובץ. אם שניהם נאמרים בסרטון, אפשר לסנכרן. אם רק קטע אחד לא מתאים, חסרה או נוספה שם סצנה, <a class="link" href="help-subtitles-drift.html#jump">וגם את זה אפשר לתקן</a>. אם יש אי-התאמות לאורך כל הסרטון, הקובץ נכתב לגרסה אחרת, ועדיף לחפש קובץ ששמו תואם לשם הסרטון שלך.</p>
+<h2 id="steps">הסנכרון: שני משפטים מספיקים</h2>
+<ol class="steps">
+<li>מורידים את <a class="link" href="https://github.com/SubtitleEdit/subtitleedit/releases/latest" rel="noopener"><bdi>Subtitle Edit</bdi></a>, תוכנה חינמית, ופותחים בה את קובץ ה-SRT ואת הסרטון. אם היא מבקשת להוריד את <bdi>mpv</bdi>, מאשרים: זה הנגן שמציג בה את הסרטון.</li>
+<li>שומרים עותק של הקובץ המקורי.</li>
+<li>בתפריט <bdi>Synchronization</bdi> בוחרים <bdi>Visual sync</bdi>. נפתח חלון עם שני צדדים: <bdi>Start scene</bdi> להתחלה ו-<bdi>End scene</bdi> לסוף.</li>
+<li>בכל צד בוחרים שורה שקל לזהות, ומזיזים את הסרטון לרגע המדויק שבו מתחילים לומר אותה.</li>
+<li>לוחצים <bdi>Sync</bdi>, בודקים, ומאשרים ב-<bdi>OK</bdi>.</li>
+<li>בודקים משפט אחד <strong>באמצע</strong> הסרטון. זו הבדיקה החשובה: אם גם הוא בזמן, הסנכרון מוכן.</li>
+</ol>
+<p>האמצע לא בזמן, למרות שההתחלה והסוף נכונים? כנראה יש סצנה שנוספה או נחתכה. עוברים ל<a class="link" href="help-subtitles-drift.html#jump">תיקון של פער שקופץ</a>.</p>
+<h2>מה קורה בתוך הקובץ</h2>
 <p>זה קובץ טקסט רגיל. כל כתובית היא מספר, שורת זמנים, והטקסט:</p>
 <pre dir="ltr">12
-00:01:04,250 --> 00:01:06,900
-אז איך הערוץ התחיל?</pre>
-<p>הזמנים הם שעות:דקות:שניות,אלפיות. הנגן מציג את השורה בדיוק בזמנים האלה, ולא יודע כלום על מה שנאמר בסרטון. לכן אם הזמנים שגויים, הנגן לא יכול לתקן אותם לבד.</p>
-<h2>שלב 1: לגלות איזה סוג בעיה יש</h2>
+00:01:04,250 --&gt; 00:01:06,900
+<span dir="rtl">אז איך הערוץ התחיל?</span></pre>
+<p>הזמנים הם שעות:דקות:שניות,אלפיות. הנגן מציג את השורה בדיוק אז, ולא יודע מה נאמר בסרטון. לסנכרן קובץ SRT פירושו לשנות את המספרים האלה, ורק אותם.</p>
+<p>נניח שהמשפט הראשון נאמר ב-0:10 אבל כתוב בקובץ ב-0:12, והאחרון נאמר ב-60:10 וכתוב ב-60:12. הפער זהה, 2 שניות, ולכן כל שורה זזה ב-2 שניות אחורה:</p>
+<dl class="ba"><dt>לפני</dt><dd dir="ltr">00:01:04,250 --&gt; 00:01:06,900</dd><dt>אחרי</dt><dd dir="ltr">00:01:02,250 --&gt; 00:01:04,900</dd></dl>
+<p>אם הפער בסוף גדול מהפער בהתחלה, הסנכרון לפי שני משפטים גם מותח או מכווץ את הזמנים ביחס קבוע. לכן הוא מתקן גם קצב פריימים שונה, בלי צורך לדעת מהו.</p>
+<h2>לשמור נכון</h2>
 <ul>
-<li>אותו היסט מההתחלה ועד הסוף: <a class="link" href="help-subtitle-delay.html">כתוביות מקדימות או מאחרות</a>.</li>
-<li>ההיסט גדל או קופץ באמצע: <a class="link" href="help-subtitles-drift.html">כתוביות שזזות באמצע</a>.</li>
+<li><strong>שם:</strong> אותו שם כמו הסרטון ובאותה תיקייה, למשל <bdi dir="ltr">lesson-3.mp4</bdi> ו-<bdi dir="ltr">lesson-3.srt</bdi>. רוב הנגנים יטענו את הכתוביות לבד.</li>
+<li><strong>קידוד:</strong> UTF-8. בלי זה העברית עלולה להופיע כג׳יבריש בטלפון או בטלוויזיה.</li>
+<li><strong>פיסוק:</strong> הנקודות קפצו לתחילת השורה? ראו <a class="link" href="help-hebrew-punctuation.html">נקודות ופסיקים הפוכים</a>.</li>
+<li><strong>קובץ אחד לטלוויזיה:</strong> בתוכנה החינמית <bdi>MKVToolNix</bdi> גוררים פנימה את הסרטון ואת ה-SRT ולוחצים <bdi>Start multiplexing</bdi>. יוצא קובץ MKV אחד עם הכתוביות בפנים, בלי לקודד את התמונה מחדש.</li>
 </ul>
-<p>כדי לדעת, בודקים שלוש נקודות: בתחילת הסרטון, באמצע ולקראת הסוף. אם הפער זהה בשלושתן, זה היסט קבוע.</p>
-<h2>שלב 2: לתקן ולשמור</h2>
-<p>ב-Subtitle Edit, התוכנה החינמית, פותחים את קובץ ה-SRT, מתקנים לפי סוג הבעיה, ושומרים. כדאי לשמור בשם הזהה לשם הסרטון (למשל <span dir="ltr">lesson-3.mp4</span> ו-<span dir="ltr">lesson-3.srt</span>) ובאותה תיקייה, כך שרוב הנגנים יטענו את הכתוביות לבד.</p>
-<h2>טיפ: כתוביות בתוך הקובץ</h2>
-<p>אם רוצים שהכתוביות יעבדו גם בטלוויזיה בלי קובץ נפרד, אפשר להכניס אותן לתוך קובץ הסרטון (MKV או MP4) בלי לקודד את התמונה מחדש. כך יש קובץ אחד שפשוט מתנגן.</p>
+<h2>איך זה נראה כשהתוכנה מודדת לבד</h2>
+<p>Movie Doctor עושה את אותו דבר בלי לבחור משפטים: הוא מקשיב לדיבור, משווה אותו לכתוביות ומראה מה מצא לפני שהוא מתקן. כאן הוא בדק ריאיון קצר לדוגמה, שהכתוביות שלו הוקדמו בכוונה:</p>
+<img class="shot" src="assets/app/app-2-found-he.webp" width="1600" height="979" loading="lazy" alt="חלון Movie Doctor: הכתוביות מופיעות 2.5 שניות מוקדם מדי לאורך כל הסרט, וכפתור תקן">
+<p>הקובץ המקורי נשאר כמו שהוא, והעותק המתוקן נשמר לידו. בסרטון קצר מאוד, או כשכמעט אין דיבור, הוא יגיד שאי אפשר לדעת, ואז הדרך הידנית שלמעלה היא הנכונה.</p>
   <div class="cta"><h2>רוצה שזה יקרה לבד?</h2><p>Movie Doctor מקשיב לדיבור בסרטון, מוצא בדיוק איפה הכתוביות או הקול זזים, ושומר עותק מתוקן. גם כשההיסט משתנה באמצע. תוכנה ל-Windows, עובדת בלי אינטרנט, 39 דולר פעם אחת.</p><a class="btn btn--primary" href="index.html#fixes">לראות מה Movie Doctor מתקן</a></div>
   <h2>מדריכים נוספים</h2>
   <ul class="related"><li><a class="link" href="help-install.html">מהקנייה ועד תוכנה עובדת</a></li><li><a class="link" href="help-subtitle-delay.html">כתוביות מקדימות או מאחרות: איך מתקנים</a></li><li><a class="link" href="help-subtitles-drift.html">כתוביות שזזות באמצע הסרטון</a></li><li><a class="link" href="help-audio-sync.html">הקול לא תואם לשפתיים</a></li><li><a class="link" href="help-hebrew-punctuation.html">נקודות ופסיקים הפוכים בכתוביות בעברית</a></li></ul>

@@ -8,14 +8,14 @@
 <script src="assets/site/rest.js?v=2"></script>
 <meta name="author" content="מיכאל אטיאס">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>כתוביות שזזות באמצע הסרטון: למה זה קורה ואיך מתקנים | Movie Doctor</title>
-<meta name="description" content="בהתחלה הכתוביות בזמן, ובאמצע הן כבר מאחרות? הסבר על הסיבות (קצב פריימים, סצנות שנחתכו) ואיך מתקנים.">
+<title>כתוביות שזזות באמצע הסרטון: איך מזהים ואיך מתקנים | Movie Doctor</title>
+<meta name="description" content="בהתחלה הכתוביות בזמן ובהמשך הן בורחות? בדיקה קצרה מגלה אם זה קצב פריימים או סצנה שנחתכה, ואיך מתקנים כל אחת בחינם.">
 <link rel="canonical" href="https://moviedoctor.michael-atias.co.il/help-subtitles-drift.html">
 <link rel="alternate" hreflang="he" href="https://moviedoctor.michael-atias.co.il/help-subtitles-drift.html">
 <link rel="alternate" hreflang="en" href="https://moviedoctor.michael-atias.co.il/help-subtitles-drift-en.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="כתוביות שזזות באמצע הסרטון: למה זה קורה ואיך מתקנים | Movie Doctor">
-<meta property="og:description" content="בהתחלה הכתוביות בזמן, ובאמצע הן כבר מאחרות? הסבר על הסיבות (קצב פריימים, סצנות שנחתכו) ואיך מתקנים.">
+<meta property="og:title" content="כתוביות שזזות באמצע הסרטון: איך מזהים ואיך מתקנים | Movie Doctor">
+<meta property="og:description" content="בהתחלה הכתוביות בזמן ובהמשך הן בורחות? בדיקה קצרה מגלה אם זה קצב פריימים או סצנה שנחתכה, ואיך מתקנים כל אחת בחינם.">
 <meta property="og:url" content="https://moviedoctor.michael-atias.co.il/help-subtitles-drift.html">
 <meta property="og:image" content="https://moviedoctor.michael-atias.co.il/share-he.jpg">
 <meta property="og:image:width" content="1200">
@@ -36,15 +36,21 @@
   --display-weight: 600; --display-tracking: -0.012em;
 }
 .cta { margin: 40px 0 8px; padding: 24px; border-radius: 16px; background: var(--p-surface); }
-.cta h2 { margin-top: 0; }
+.legal .cta h2 { margin-top: 0; }
+/* inside a sentence a link is text; only the list of guides keeps the arrow and the big tap area */
+.legal :is(p, li) > .link { display: inline; }
+.legal :is(p, li) > .link::after { content: none; }
+.legal .related > li > .link { display: inline-flex; }
+.legal .related > li > .link::after { content: "→"; }
+[dir="rtl"] .legal .related > li > .link::after { content: "←"; }
 .cta .btn { margin-top: 8px; }
 .crumbs { font-size: 14px; color: var(--p-muted); margin-bottom: 8px; }
 .crumbs a { color: inherit; }
 .related li { margin: 6px 0; }
 kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; background: var(--p-surface); border: 1px solid rgb(255 255 255 / .14); }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"כתוביות שזזות באמצע הסרטון","inLanguage":"he","dateModified":"2026-11-25","author":{"@type":"Organization","name":"Movie Doctor"},"publisher":{"@type":"Organization","name":"Movie Doctor"},"mainEntityOfPage":"https://moviedoctor.michael-atias.co.il/help-subtitles-drift.html"}</script>
-<link rel="stylesheet" href="assets/site/legal.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"כתוביות שזזות באמצע הסרטון","inLanguage":"he","dateModified":"2026-12-31","author":{"@type":"Organization","name":"Movie Doctor"},"publisher":{"@type":"Organization","name":"Movie Doctor"},"mainEntityOfPage":"https://moviedoctor.michael-atias.co.il/help-subtitles-drift.html"}</script>
+<link rel="stylesheet" href="assets/site/legal.css?v=3">
 </head>
 <body>
 <a class="skip-link" href="#top">דילוג לתוכן</a>
@@ -53,17 +59,62 @@ kbd { font: inherit; font-size: 0.9em; padding: 1px 6px; border-radius: 6px; bac
 <div class="wrap">
   <p class="crumbs"><a href="index.html">Movie Doctor</a> / <a href="help.html">מדריכים</a></p>
   <h1>כתוביות שזזות באמצע הסרטון</h1>
-  <p class="meta">עודכן: 25 בנובמבר 2026</p>
-<p>בדקות הראשונות הכל מושלם, ואז, איפשהו באמצע, הכתוביות מתחילות להקדים או לאחר, ועד הסוף הפער רק גדל. כאן הזזה אחת של כל הכתוביות לא תעזור, כי ההיסט לא קבוע.</p>
-<h2>שתי סיבות עיקריות</h2>
-<h3>1. קצב פריימים שונה</h3>
-<p>אם הכתוביות נכתבו לסרטון ב-25 פריימים לשנייה והסרטון שלך ב-23.976 (או להפך), הפער גדל לאט ובאופן קבוע לאורך כל הסרטון. אחרי שעה הוא יכול להגיע לכמה דקות.</p>
-<p><strong>איך מזהים:</strong> הפער גדל בהדרגה, בלי קפיצות.<br><strong>איך מתקנים:</strong> ב-Subtitle Edit, בתפריט Synchronization בוחרים Change frame rate, ממירים מהקצב הישן לחדש, ושומרים.</p>
-<h3>2. סצנה שנוספה או נחתכה</h3>
-<p>אם בגרסה שלך יש סצנה שלא הייתה בגרסה שבשבילה נכתבו הכתוביות, הכל בזמן עד הסצנה, ומשם הכל זז בבת אחת.</p>
-<p><strong>איך מזהים:</strong> הפער קופץ בנקודה אחת ונשאר קבוע אחריה, לפעמים יותר מנקודה אחת.<br><strong>איך מתקנים:</strong> ב-Subtitle Edit יש Point sync: מסמנים כמה שורות בזמן הנכון לאורך הסרטון, והתוכנה מחשבת את השאר. זה עובד, אבל לוקח זמן, כי צריך למצוא כל נקודה ביד.</p>
-<h2>למה זה קשה לתקן ביד</h2>
-<p>צריך לגלות קודם איזה מהשניים קרה, איפה בדיוק, ובכמה. בסרטון של שעתיים זה יכול לקחת חצי שעה של קפיצות קדימה ואחורה. ואם הסיבה היא שילוב של שתיהן, זה עוד יותר מסובך.</p>
+  <p class="meta">עודכן: 31 בדצמבר 2026</p>
+<p>בדקות הראשונות הכול בזמן, ובהמשך הכתוביות מקדימות או מאחרות. הזזה אחת של כל הקובץ לא תעזור: היא תתקן את הסוף ותקלקל את ההתחלה. קודם מגלים איזו משתי הבעיות יש לך, ואז התיקון קצר.</p>
+<h2>איזו בעיה יש לי? בדיקה קצרה</h2>
+<ol class="steps">
+<li>פותחים את קובץ הכתוביות ואת הסרטון ב-<a class="link" href="https://github.com/SubtitleEdit/subtitleedit/releases/latest" rel="noopener"><bdi>Subtitle Edit</bdi></a>, תוכנה חינמית. אם היא מבקשת להוריד את <bdi>mpv</bdi>, מאשרים: זה הנגן שמציג בה את הסרטון.</li>
+<li>בוחרים שלושה משפטים ברורים: אחד בהתחלה, אחד באמצע ואחד לקראת הסוף.</li>
+<li>עוצרים כשמתחילים לומר את המשפט, ומשווים את הזמן בנגן לזמן שכתוב ליד אותה שורה ברשימה. נאמר ב-24:10 וכתוב 23:10? הכתובית מקדימה ב-60 שניות.</li>
+<li>משווים בין שלושת הפערים.</li>
+</ol>
+<div class="gaps"><div class="gap"><p class="gap__t">הפער גדל לאט</p><svg viewBox="0 0 344 176" role="img" aria-label="גרף: הפער בין הכתוביות לדיבור גדל בקו ישר, מאפס בתחילת הסרט ל-24 שניות אחרי עשר דקות" direction="ltr"><path class="grid" d="M34 150H334"/><text x="28" y="154" text-anchor="end">0</text><path class="grid" d="M34 102H334"/><text x="28" y="106" text-anchor="end">10</text><path class="grid" d="M34 54H334"/><text x="28" y="58" text-anchor="end">20</text><path class="speech" d="M34 150H334"/><path class="subs" d="M34 150L334 34"/><text x="34" y="170" text-anchor="middle">0</text><text x="183" y="170" text-anchor="middle">5</text><text x="331" y="170" text-anchor="middle">10</text><text x="34" y="14">שנ׳</text><text x="257" y="170" text-anchor="middle">דקה</text></svg></div><div class="gap"><p class="gap__t">הפער קופץ פעם אחת</p><svg viewBox="0 0 344 176" role="img" aria-label="גרף: אין פער עד דקה 5, ואז קפיצה ל-25 שניות שנשארת קבועה עד הסוף" direction="ltr"><path class="grid" d="M34 150H334"/><text x="28" y="154" text-anchor="end">0</text><path class="grid" d="M34 102H334"/><text x="28" y="106" text-anchor="end">10</text><path class="grid" d="M34 54H334"/><text x="28" y="58" text-anchor="end">20</text><path class="speech" d="M34 150H334"/><path class="subs" d="M34 150H183V30H334"/><text x="34" y="170" text-anchor="middle">0</text><text x="183" y="170" text-anchor="middle">5</text><text x="331" y="170" text-anchor="middle">10</text><text x="34" y="14">שנ׳</text><text x="257" y="170" text-anchor="middle">דקה</text></svg></div></div>
+<p class="gapkey"><span><i class="k-subs"></i>הכתוביות</span><span><i class="k-speech"></i>הדיבור</span></p>
+<ul>
+<li><strong>הפער גדל בקצב קבוע</strong> (למשל 2, 60 ו-120 שניות): הכתוביות נכתבו לגרסה במהירות אחרת. זה <a class="link" href="#rate">תיקון א</a>.</li>
+<li><strong>הפער קופץ ונשאר</strong> (למשל 0, 25 ו-25 שניות): בגרסה שלך יש סצנה שנוספה או נחתכה. זה <a class="link" href="#jump">תיקון ב</a>.</li>
+<li><strong>הפער זהה בכל הנקודות:</strong> זה המקרה הקל. ראו <a class="link" href="help-subtitle-delay.html">כתוביות מקדימות או מאחרות</a>.</li>
+</ul>
+<h2 id="rate">תיקון א: הפער גדל לאט (קצב פריימים)</h2>
+<p>סרטים מוקרנים בדרך כלל ב-24 או 23.976 פריימים לשנייה, ובאירופה הרבה גרסאות טלוויזיה ו-DVD הואצו ל-25. כתובית שנכתבה לגרסה המהירה מקדימה עוד ועוד בגרסה האיטית. בקובץ SRT לא רשום לאיזה קצב הוא נכתב, אבל הפער מגלה את זה:</p>
+<table class="run rate"><thead><tr><th scope="col">מה רואים</th><th scope="col">ההמרה</th></tr></thead><tbody>
+<tr><td>הכתוביות מקדימות, ובכל דקה בעוד 2.5 שניות בערך</td><td>מ-25 ל-23.976 (או 24)</td></tr>
+<tr><td>הכתוביות מאחרות, ובכל דקה בעוד 2.5 שניות בערך</td><td>מ-23.976 (או 24) ל-25</td></tr>
+<tr><td>הפער קטן מאוד: כ-3.6 שניות אחרי שעה שלמה</td><td>בין 24 ל-23.976</td></tr>
+</tbody></table>
+<p>הדרך הקלה, בלי לדעת מה הקצב: <a class="link" href="help-sync-srt.html#steps">סנכרון לפי שני משפטים</a>. הדרך המדויקת, כשהקצב ידוע, היא המרה ב-Subtitle Edit:</p>
+<ol class="steps">
+<li>פותחים את קובץ הכתוביות ושומרים עותק בשם אחר, ליתר ביטחון.</li>
+<li>בתפריט <bdi>Synchronization</bdi> בוחרים <bdi>Change frame rate</bdi>.</li>
+<li>ב-<bdi>From frame rate</bdi> בוחרים את הקצב שאליו נכתבו הכתוביות, וב-<bdi>To frame rate</bdi> את הקצב של הסרטון שלך. את הקצב של הסרטון רואים ב-VLC עם <bdi dir="ltr"><kbd>Ctrl</kbd>+<kbd>J</kbd></bdi>.</li>
+<li>שומרים ובודקים שוב את שלושת המשפטים. אם נשאר פער, והוא זהה בשלושתם, מזיזים את כל הקובץ פעם אחת.</li>
+<li>הפער הוכפל במקום להיעלם? ההמרה הייתה בכיוון ההפוך. מבטלים ומחליפים בין השניים.</li>
+</ol>
+<p>בגרסה 5.5 של Subtitle Edit יש גם דרך אוטומטית. כשהסרטון פתוח בתוכנה, בתפריט <bdi>Video</bdi>, תחת <bdi>More</bdi>, בוחרים <bdi>Sync subtitle to audio</bdi>. היא משווה את הכתוביות לקול ומוצאת היסט אחד והמרת קצב אחת. לקפיצות באמצע היא לא מתאימה.</p>
+<h2 id="jump">תיקון ב: הפער קופץ (סצנה שנוספה או נחתכה)</h2>
+<p>עד נקודה מסוימת הכול בזמן, ומשם הכול זז באותה מידה. זה קורה בגרסת במאי, בגרסת טלוויזיה שקוצרה, או כשנחתכו פרסומות. כאן אסור להמיר קצב: זה יזיז גם את השורות שכבר נכונות.</p>
+<ol class="steps">
+<li>ב-Subtitle Edit פותחים את הכתוביות ואת הסרטון, ומחפשים את <strong>השורה הראשונה</strong> שכבר לא בזמן.</li>
+<li>יש שם שורות שאף אחד לא אומר? הן שייכות לסצנה שחסרה בגרסה שלך. מוחקים אותן, וממשיכים מהשורה הבאה שכן נאמרת.</li>
+<li>מודדים בכמה היא מאחרת או מקדימה, ומסמנים אותה.</li>
+<li>בתפריט <bdi>Synchronization</bdi> בוחרים <bdi>Adjust all times</bdi>, מזינים את הפער ובוחרים <bdi>Adjust selected lines and forward</bdi>. בגרסה 4 זה נקרא <bdi>Selected and subsequent lines</bdi>.</li>
+<li>הכתוביות מאחרות? לוחצים <bdi>Show earlier</bdi>. מקדימות? <bdi>Show later</bdi>.</li>
+<li>ממשיכים לבדוק עד הסוף. אם יש עוד קפיצה, חוזרים על הצעדים משם. עובדים תמיד מההתחלה לסוף.</li>
+</ol>
+<h2>ניסינו את זה על סרט אמיתי</h2>
+<p>לקחנו את Tears of Steel, סרט קצר ברישיון חופשי, עם 84 שורות הכתוביות שלו בעברית, ושיבשנו את הזמנים בשתי דרכים: פעם המרנו אותם לקצב 25 במקום 24, ופעם עשינו אותם כמו לגרסה ארוכה יותר, עם סצנה של 25 שניות בדקה 5 שאין בסרט. את שני הקבצים נתנו ל-Movie Doctor בלי לומר לו מה שינינו. אלה הפערים שמדדנו מול הזמנים המקוריים:</p>
+<table class="run"><thead><tr><th scope=col>דקה בסרט</th><th scope=col>קצב אחר</th><th scope=col>סצנה חסרה</th><th scope=col>אחרי התיקון</th></tr></thead><tbody><tr><th scope="row">1:05</th><td>2.6 שנ׳</td><td>0 שנ׳</td><td class="ok">0.07 שנ׳</td></tr><tr><th scope="row">3:11</th><td>7.6 שנ׳</td><td>0 שנ׳</td><td class="ok">0.07 שנ׳</td></tr><tr><th scope="row">4:52</th><td>11.7 שנ׳</td><td>0 שנ׳</td><td class="ok">0.07 שנ׳</td></tr><tr><th scope="row">6:59</th><td>16.8 שנ׳</td><td>25 שנ׳</td><td class="ok">0.07 שנ׳</td></tr><tr><th scope="row">9:19</th><td>22.4 שנ׳</td><td>25 שנ׳</td><td class="ok">0.07 שנ׳</td></tr><tr><th scope="row">10:05</th><td>24.2 שנ׳</td><td>25 שנ׳</td><td class="ok">0.07 שנ׳</td></tr></tbody></table>
+<p>במקרה הראשון התוכנה זיהתה פער שגדל, והעריכה שבסוף הסרט הוא מגיע לכ-30 שניות:</p>
+<img class="shot shot--narrow" src="assets/guide/drift-he.webp" width="992" height="228" loading="lazy" alt="חלון Movie Doctor: הכתוביות מתרחקות בהדרגה מהדיבור, הן נעשו לגרסה במהירות אחרת, 30.7 שניות בסוף">
+<p>ובשני היא מצאה את הקפיצה, איפה היא ובכמה. 5:27 הוא הזמן שכתוב בקובץ המשובש; בסרט השורה הזו נאמרת ב-5:02:</p>
+<img class="shot shot--narrow" src="assets/guide/jump-he.webp" width="992" height="266" loading="lazy" alt="חלון Movie Doctor: הכתוביות יוצאות מסנכרון באמצע הסרט, עד 5:27 הן תקינות ומשם מאחרות ב-24.9 שניות">
+<p>אחרי התיקון כל 84 השורות, בשני המקרים, היו במרחק של פחות מעשירית שנייה מהמקור. התוכנה גם הזהירה שבקטע אחד בסרט כמעט לא נשמעות מילים, ושכדאי לבדוק אותו בעין. זה ניסוי על סרט אחד, לא הבטחה לכל סרט: ככל שיש יותר דיבור ברור, המדידה בטוחה יותר.</p>
+<h2>שאלות שחוזרות</h2>
+<h3>אפשר לתקן את זה בזמן הצפייה ב-VLC?</h3>
+<p>לא ממש. המקשים <kbd>G</kbd> ו-<kbd>H</kbd> מזיזים את כל הכתוביות יחד, ולכן אחרי כמה דקות הפער חוזר. יש ב-VLC גם הגדרה של מהירות הכתוביות, אבל היא לא משנה את הקובץ, ולכן לא תעזור בטלוויזיה או בטלפון.</p>
+<h3>הפער גם גדל וגם קופץ. מה עושים קודם?</h3>
+<p>קודם ממירים את הקצב, ואז מטפלים בקפיצות מההתחלה לסוף. אם הפער משתנה בלי שום סדר, כנראה הכתוביות נכתבו לגרסה אחרת לגמרי, ועדיף למצוא קובץ שמתאים לגרסה שלך.</p>
+<p class="meta">הסרט: <bdi>Tears of Steel, (CC) Blender Foundation, mango.blender.org</bdi>. רישיון <bdi>CC BY 3.0</bdi>. זמני הכתוביות שונו לצורך הניסוי.</p>
   <div class="cta"><h2>רוצה שזה יקרה לבד?</h2><p>Movie Doctor מקשיב לדיבור בסרטון, מוצא בדיוק איפה הכתוביות או הקול זזים, ושומר עותק מתוקן. גם כשההיסט משתנה באמצע. תוכנה ל-Windows, עובדת בלי אינטרנט, 39 דולר פעם אחת.</p><a class="btn btn--primary" href="index.html#fixes">לראות מה Movie Doctor מתקן</a></div>
   <h2>מדריכים נוספים</h2>
   <ul class="related"><li><a class="link" href="help-install.html">מהקנייה ועד תוכנה עובדת</a></li><li><a class="link" href="help-subtitle-delay.html">כתוביות מקדימות או מאחרות: איך מתקנים</a></li><li><a class="link" href="help-audio-sync.html">הקול לא תואם לשפתיים</a></li><li><a class="link" href="help-hebrew-punctuation.html">נקודות ופסיקים הפוכים בכתוביות בעברית</a></li><li><a class="link" href="help-sync-srt.html">איך מסנכרנים קובץ SRT לסרטון</a></li></ul>
